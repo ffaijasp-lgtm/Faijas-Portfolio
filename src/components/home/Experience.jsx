@@ -1,154 +1,50 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef } from 'react';
 import { siteConfig } from '../../js/data/site';
-import { Briefcase, GraduationCap, Sparkles } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useReveal } from '../../lib/motion';
 
-gsap.registerPlugin(ScrollTrigger);
-
+/** Experience + education laid out as an end-credits roll. */
 export default function Experience() {
-  const sectionRef = useRef(null);
+  const root = useRef(null);
+  useReveal(root, (gsap) => {
+    gsap.utils.toArray('.credit-row').forEach((row) =>
+      gsap.from(row, { y: 60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: row, start: 'top 90%' } })
+    );
+  });
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || !sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo('.timeline-reveal',
-        { y: 35, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          stagger: 0.1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 80%',
-          }
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  const Row = ({ left, title, sub, children }) => (
+    <div className="credit-row grid md:grid-cols-[1fr_auto_1fr] gap-2 md:gap-10 items-baseline py-6 sm:py-8 border-b border-white/[0.06]">
+      <div className="md:text-right font-mono text-[11px] tracking-[0.25em] uppercase text-white/40">{left}</div>
+      <span className="hidden md:block w-1.5 h-1.5 bg-[#FFDE00] self-center" aria-hidden="true" />
+      <div>
+        <h3 className="font-display font-bold uppercase text-lg sm:text-2xl tracking-tight">{title}</h3>
+        <p className="mt-1 text-sm text-[#FFDE00]">{sub}</p>
+        {children}
+      </div>
+    </div>
+  );
 
   return (
-    <section
-      id="experience"
-      ref={sectionRef}
-      className="py-24 sm:py-36 border-t border-white/10 bg-[#070707] text-white relative overflow-hidden"
-      aria-labelledby="journey-heading"
-    >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        
-        {/* Section Header */}
-        <div className="timeline-reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-6 border-b border-white/[0.08]">
-          <div className="space-y-3 max-w-xl">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#FFDE00] font-bold">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>(05 / JOURNEY &amp; CREDENTIALS)</span>
-            </div>
-            <h2
-              id="journey-heading"
-              className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter font-display leading-none"
-            >
-              EXPERIENCE &amp; <br />
-              <span className="text-[#FFDE00]">BACKGROUND.</span>
-            </h2>
-          </div>
-
-          <p className="text-sm text-zinc-400 font-sans max-w-md leading-relaxed">
-            Practical agency production and professional qualifications in digital marketing, AI video creation, and SEO strategy.
-          </p>
+    <section ref={root} id="experience" className="relative bg-[#070707] text-white py-24 sm:py-36">
+      <div className="max-w-5xl mx-auto px-5 sm:px-10">
+        <div className="text-center mb-14 sm:mb-20">
+          <p data-reveal className="font-mono text-[11px] tracking-[0.3em] text-[#FFDE00] mb-4">SCENE 09 — CREDITS</p>
+          <h2 className="font-display font-black uppercase tracking-tighter leading-[0.9] text-4xl sm:text-6xl">
+            <span className="line-mask"><span data-reveal="line">Starring <span className="font-serif italic font-normal normal-case text-[#FFDE00]">in</span></span></span>
+          </h2>
         </div>
 
-        {/* Two-Column Grid: Work on Left, Education on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          
-          {/* Work Experience Column */}
-          <div className="lg:col-span-7 space-y-8">
-            <div className="timeline-reveal flex items-center gap-2.5 text-xs font-black text-white uppercase tracking-widest font-display mb-8">
-              <Briefcase className="w-4 h-4 text-[#FFDE00]" />
-              <span>PRACTICAL AGENCY EXPERIENCE</span>
-            </div>
+        {siteConfig.experience.map((e) => (
+          <Row key={e.role + e.company} left={e.period} title={e.role} sub={`${e.company} · ${e.location}`}>
+            <ul className="mt-4 space-y-2 text-sm text-white/55 leading-relaxed">
+              {e.highlights.map((h) => <li key={h} className="pl-4 relative before:absolute before:left-0 before:top-[0.6em] before:w-2 before:h-px before:bg-white/30">{h}</li>)}
+            </ul>
+          </Row>
+        ))}
 
-            <div className="space-y-8 relative before:absolute before:inset-0 before:left-3.5 before:w-[1px] before:bg-white/10">
-              {siteConfig.experience.map((item, idx) => (
-                <div key={idx} className="timeline-reveal relative pl-10 space-y-3 group">
-                  {/* Glowing Node */}
-                  <div className="absolute left-3.5 top-1.5 w-3 h-3 bg-[#FFDE00] border-2 border-black -translate-x-1/2 group-hover:scale-125 transition-transform" />
-
-                  <div className="p-6 bg-[#0d0d0d] border border-white/10 group-hover:border-[#FFDE00]/60 transition-all duration-300">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                      <h3 className="text-lg sm:text-xl font-black text-white uppercase font-display tracking-tight group-hover:text-[#FFDE00] transition-colors">
-                        {item.role}
-                      </h3>
-                      <span className="text-[10px] font-mono px-2.5 py-0.5 bg-black text-[#FFDE00] border border-white/10 font-bold">
-                        {item.period}
-                      </span>
-                    </div>
-
-                    <div className="text-xs font-mono text-zinc-400 mb-4">
-                      <span className="text-white font-semibold">{item.company}</span> &bull; {item.location}
-                    </div>
-
-                    {item.highlights && item.highlights.length > 0 && (
-                      <ul className="space-y-2 text-xs sm:text-sm text-zinc-400 font-sans font-light">
-                        {item.highlights.map((point, pIdx) => (
-                          <li key={pIdx} className="flex items-start gap-2.5">
-                            <span className="w-1.5 h-1.5 bg-[#FFDE00] shrink-0 mt-1.5" />
-                            <span className="leading-relaxed">{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Education & Qualifications Column */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="timeline-reveal flex items-center gap-2.5 text-xs font-black text-white uppercase tracking-widest font-display mb-8">
-              <GraduationCap className="w-4 h-4 text-[#FFDE00]" />
-              <span>EDUCATION &amp; CERTIFICATION</span>
-            </div>
-
-            <div className="space-y-4">
-              {siteConfig.education.map((edu, idx) => (
-                <div
-                  key={idx}
-                  className="timeline-reveal p-6 bg-[#0d0d0d] border border-white/10 hover:border-[#FFDE00] transition-all duration-300 space-y-2 group"
-                >
-                  <span className="text-xs font-mono text-[#FFDE00] font-bold block">
-                    {edu.year}
-                  </span>
-                  <h4 className="text-base font-black text-white uppercase font-display tracking-tight group-hover:text-[#FFDE00] transition-colors">
-                    {edu.degree}
-                  </h4>
-                  <div className="text-xs text-zinc-400 flex items-center justify-between font-mono pt-1">
-                    <span>{edu.institution}</span>
-                    <span className="text-zinc-500">{edu.location}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Quick Summary Pill */}
-            <div className="timeline-reveal p-6 bg-zinc-950 border border-white/10 space-y-2">
-              <span className="text-[10px] font-mono text-[#FFDE00] uppercase tracking-widest font-bold block">
-                PRACTICE FOCUS
-              </span>
-              <p className="text-xs text-zinc-400 font-sans leading-relaxed">
-                Hands-on campaign builds across Meta Ads, Google Ads, WordPress SEO architecture, and generative video workflows with CapCut.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
+        <p data-reveal className="text-center font-mono text-[11px] tracking-[0.3em] text-white/40 mt-16 mb-4">— TRAINING —</p>
+        {siteConfig.education.map((ed) => (
+          <Row key={ed.degree} left={ed.year} title={ed.degree} sub={`${ed.institution} · ${ed.location}`} />
+        ))}
       </div>
     </section>
   );

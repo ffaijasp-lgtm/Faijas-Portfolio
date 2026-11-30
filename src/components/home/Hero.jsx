@@ -1,137 +1,69 @@
-import React, { useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useRef } from 'react';
+import { Play, ArrowDownRight } from 'lucide-react';
 import { siteConfig } from '../../js/data/site';
-import { projects } from '../../js/data/project';
-import resumeFile from '../../assets/docs/Resume.pdf';
-import { ArrowUpRight, FileDown } from 'lucide-react';
+import { useReveal } from '../../lib/motion';
 import MagneticButton from '../ui/MagneticButton';
-import DecryptedText from '../ui/DecryptedText';
-import FilmstripCarousel from './FilmstripCarousel';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero({ onOpenVideo }) {
-  const containerRef = useRef(null);
+  const root = useRef(null);
+  const [first, ...rest] = siteConfig.name.split(' ');
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || !containerRef.current) return;
+  useReveal(root, (gsap) => {
+    gsap.timeline({ delay: sessionStorage.getItem('slate-seen') ? 0.2 : 0 })
+      .from('.hero-media', { scale: 1.25, filter: 'brightness(0)', duration: 2, ease: 'expo.out' })
+      .from('.hero-char', { yPercent: 120, rotate: 6, stagger: 0.035, duration: 1.1, ease: 'expo.out' }, 0.3)
+      .from('.hero-fade', { opacity: 0, y: 20, stagger: 0.1, duration: 0.8 }, 0.9);
+    gsap.to('.hero-media', { yPercent: 18, scale: 1.08, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero-title', { yPercent: -30, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } });
+  });
 
-    const ctx = gsap.context(() => {
-      // Hero Entrance Timeline
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-      tl.fromTo('.hero-meta-badge',
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, delay: 0.1 }
-      )
-      .fromTo('.hero-title-line',
-        { y: 60, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1, stagger: 0.15 },
-        "-=0.6"
-      )
-      .fromTo('.hero-description',
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8 },
-        "-=0.6"
-      )
-      .fromTo('.hero-cta-btn',
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, stagger: 0.1 },
-        "-=0.5"
-      )
-      .fromTo('.hero-showcase-container',
-        { y: 40, opacity: 0, scale: 0.98 },
-        { y: 0, opacity: 1, scale: 1, duration: 1.1 },
-        "-=0.7"
-      );
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
+  const chars = (word) => [...word].map((c, i) => <span key={i} className="hero-char inline-block">{c}</span>);
+  const reel = { ...siteConfig.heroVideo };
 
   return (
-    <section
-      id="hero"
-      ref={containerRef}
-      className="relative pt-28 pb-12 md:pt-36 md:pb-16 overflow-hidden bg-[#070707]"
-      aria-label="Introduction and Hero"
-    >
-      {/* Background ambient radial glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[#FFDE00]/5 rounded-full blur-[140px] pointer-events-none" />
+    <section ref={root} id="top" className="relative h-[100svh] min-h-[560px] overflow-hidden bg-black text-white">
+      <div className="hero-media absolute inset-0 will-change-transform">
+        <video src={siteConfig.heroVideo.src} autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover opacity-60" aria-hidden="true" />
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-[#070707] via-black/30 to-black/60" />
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
-        
-        {/* Top Editorial Index Bar */}
-        <div className="flex flex-wrap items-center justify-between text-[10px] font-mono uppercase tracking-widest text-zinc-400 mb-8 pb-4 border-b border-white/[0.08] gap-4">
-          <div className="hero-meta-badge flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#FFDE00] animate-pulse" />
-            <span className="text-white font-bold">{siteConfig.status}</span>
-          </div>
-          <div className="hidden sm:flex items-center gap-6 text-zinc-400">
-            <span>(01 / EDITORIAL REEL)</span>
-            <span>&bull;</span>
-            <span>{siteConfig.location}</span>
-            <span>&bull;</span>
-            <span>&copy; {new Date().getFullYear()}</span>
-          </div>
+      {/* Viewfinder corners */}
+      <div className="pointer-events-none absolute inset-4 sm:inset-8 top-20 sm:top-24" aria-hidden="true">
+        {['top-0 left-0 border-t-2 border-l-2', 'top-0 right-0 border-t-2 border-r-2', 'bottom-0 left-0 border-b-2 border-l-2', 'bottom-0 right-0 border-b-2 border-r-2'].map((c) => (
+          <span key={c} className={`absolute w-6 h-6 sm:w-10 sm:h-10 border-white/50 ${c}`} />
+        ))}
+        <div className="hero-fade absolute top-3 left-4 sm:left-6 flex items-center gap-2 font-mono text-[10px] tracking-widest">
+          <span className="w-2 h-2 rounded-full bg-red-500 rec-dot" /> REC · 4K · 24FPS
         </div>
+        <div className="hero-fade absolute top-3 right-4 sm:right-6 font-mono text-[10px] tracking-widest text-white/60">{siteConfig.location.toUpperCase()}</div>
+      </div>
 
-        {/* Hero Headline */}
-        <div className="max-w-5xl mx-auto text-center space-y-6 mb-12">
-          
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black uppercase tracking-tighter leading-[0.95] sm:leading-[0.9] font-display">
-            <span className="hero-title-line block text-white">
-              DIGITAL MARKETER.
-            </span>
-            <span className="hero-title-line block text-[#FFDE00] mt-1 sm:mt-2">
-              AI CONTENT CREATOR.
-            </span>
-          </h1>
-
-          <p className="hero-description text-base sm:text-xl text-zinc-300 max-w-2xl mx-auto font-normal leading-relaxed font-sans">
-            I am <strong className="text-white font-semibold">{siteConfig.name}</strong>. Bridging high-velocity generative AI visuals, performance marketing campaigns, and technical SEO architecture.
+      <div className="relative z-10 h-full max-w-[1600px] mx-auto px-5 sm:px-10 flex flex-col justify-end pb-14 sm:pb-20">
+        <p className="hero-fade font-mono text-[11px] sm:text-xs tracking-[0.3em] text-[#FFDE00] mb-4">{siteConfig.role.toUpperCase()}</p>
+        <h1 className="hero-title font-display font-black uppercase leading-[0.85] tracking-tighter text-[18vw] sm:text-[15vw] lg:text-[12.5vw]">
+          <span className="block overflow-hidden">{chars(first)}</span>
+          <span className="block overflow-hidden">
+            {chars(rest.join(' '))}
+            <span className="hero-char inline-block font-serif italic font-normal normal-case text-[#FFDE00] tracking-normal ml-[0.08em]">.</span>
+          </span>
+        </h1>
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <p className="hero-fade max-w-md text-sm sm:text-base text-white/70 leading-relaxed">
+            I make <em className="font-serif text-lg sm:text-xl text-white">scroll-stopping</em> AI videos and campaign content that grow brands on Instagram &amp; Facebook.
           </p>
-
-          {/* CTA Action Row */}
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <MagneticButton strength={0.25}>
-              <Link
-                to="/projects"
-                data-cursor="explore"
-                className="hero-cta-btn inline-flex items-center gap-2 px-8 py-4 bg-[#FFDE00] hover:bg-[#FFE838] text-black font-display font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 rounded-none shadow-xl shadow-[#FFDE00]/20 group active:scale-95"
-              >
-                <span>EXPLORE WORK ({projects.length})</span>
-                <ArrowUpRight className="w-4 h-4 stroke-[3] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
+          <div className="hero-fade flex items-center gap-3">
+            <MagneticButton as="div" strength={0.3}>
+              <button onClick={() => onOpenVideo?.(reel)} data-cursor="play" className="group flex items-center gap-3 bg-[#FFDE00] text-black pl-2 pr-5 py-2 font-mono text-xs font-bold tracking-widest">
+                <span className="w-9 h-9 bg-black text-[#FFDE00] grid place-items-center transition-transform group-hover:scale-90"><Play className="w-4 h-4 fill-current" /></span>
+                PLAY SHOWREEL
+              </button>
             </MagneticButton>
-
-            <MagneticButton strength={0.25}>
-              <a
-                href={resumeFile}
-                download="Faijas_P_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="pdf"
-                className="hero-cta-btn inline-flex items-center gap-2 px-8 py-4 bg-transparent hover:bg-white/[0.08] text-white font-display font-black text-xs sm:text-sm uppercase tracking-wider border border-white/20 hover:border-[#FFDE00] hover:text-[#FFDE00] transition-all duration-300 active:scale-95"
-              >
-                <FileDown className="w-4 h-4 text-[#FFDE00]" />
-                <span>GET RESUME</span>
-              </a>
-            </MagneticButton>
+            <a href="#work" className="flex items-center gap-2 border border-white/30 hover:border-[#FFDE00] hover:text-[#FFDE00] px-4 py-[18px] font-mono text-xs tracking-widest transition-colors">
+              WORK <ArrowDownRight className="w-4 h-4" />
+            </a>
           </div>
-
         </div>
-
       </div>
-
-      {/* 100% True Edge-to-Edge 35mm Continuous Filmstrip Reel (Spanning full viewport width) */}
-      <div className="hero-showcase-container mt-12 sm:mt-16 w-full relative z-20">
-        <FilmstripCarousel onOpenVideo={onOpenVideo} />
-      </div>
-
     </section>
   );
 }

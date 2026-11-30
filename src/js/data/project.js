@@ -109,3 +109,10 @@ export const projectCategories = [
   "Animated",
   "Commercial"
 ];
+
+/**
+ * Home page shows only `featured: true` projects, capped here.
+ * Everything else lives on /projects — add as many as you like.
+ */
+export const HOME_WORK_LIMIT = 6;
+export const featuredProjects = projects.filter((p) => p.featured).slice(0, HOME_WORK_LIMIT);

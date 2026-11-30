@@ -6,7 +6,7 @@ import ProjectGrid from '../components/projects/ProjectGrid';
 import VideoModal from '../components/ui/VideoModal';
 import DecryptedText from '../components/ui/DecryptedText';
 import MagneticButton from '../components/ui/MagneticButton';
-import { Sparkles, Layers, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function Projects() {
@@ -65,11 +65,11 @@ export default function Projects() {
 
   return (
     <main id="main-content" className="pt-28 pb-36 min-h-screen bg-[#070707] text-white">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="max-w-[1600px] mx-auto px-5 sm:px-10">
         
         {/* Back Link */}
         <div className="mb-8">
-          <MagneticButton strength={0.3}>
+          <MagneticButton as="div" strength={0.3}>
             <Link
               to="/"
               className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-[#FFDE00] transition-colors"
@@ -80,27 +80,19 @@ export default function Projects() {
           </MagneticButton>
         </div>
 
-        {/* Editorial Archive Header */}
-        <header className="max-w-4xl space-y-4 mb-14 pb-8 border-b border-white/10">
-          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-[#FFDE00] font-bold">
-            <Sparkles className="w-3.5 h-3.5" />
-            <DecryptedText text="CATALOGUE ARCHIVE // ALL CASES" speed={30} />
+        {/* Archive header */}
+        <header className="mb-14 pb-10 border-b border-white/10 grid lg:grid-cols-12 gap-8 items-end">
+          <div className="lg:col-span-8">
+            <p className="font-mono text-[11px] tracking-[0.3em] text-[#FFDE00] mb-4">
+              <DecryptedText text="THE ARCHIVE — ALL CLIPS" speed={30} />
+            </p>
+            <h1 className="font-display font-black uppercase tracking-tighter leading-[0.88] text-5xl sm:text-7xl lg:text-8xl">
+              Every <span className="font-serif italic font-normal normal-case text-[#FFDE00]">cut</span>,<br />in one bin.
+            </h1>
           </div>
-
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter font-display leading-[0.95]">
-            SELECTED WORKS &bull; <br />
-            <span className="text-[#FFDE00]">AI CONCEPTS.</span>
-          </h1>
-
-          <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-sans font-light max-w-2xl">
-            An editorial showcase exploring short-form AI video generation, social ad creative direction, SEO structural audits, and digital marketing implementations.
-          </p>
-
-          <div className="flex items-center gap-3 text-xs text-zinc-400 pt-2 font-mono">
-            <Layers className="w-4 h-4 text-[#FFDE00]" />
-            <span>TOTAL WORKS CATALOGUED: {projects.length}</span>
-            <span>&bull;</span>
-            <span>SULTHAN BATHERY, WAYANAD</span>
+          <div className="lg:col-span-4 space-y-3">
+            <p className="text-white/60 leading-relaxed">AI video, commercial teasers and campaign creatives. Filter by type, hover to preview, click to play.</p>
+            <p className="font-mono text-[11px] tracking-widest text-white/40">{projects.length} CLIPS · {siteConfig.location.toUpperCase()}</p>
           </div>
         </header>
 
