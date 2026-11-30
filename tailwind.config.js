@@ -35,6 +35,8 @@ export default {
         sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
         display: ['Unbounded', 'Syne', 'Arial Black', 'sans-serif'],
         druk: ['Unbounded', 'Syne', 'Impact', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       letterSpacing: {
         tighter: '-0.04em',

@@ -5,6 +5,8 @@ import Footer from './components/layout/Footer';
 import Index from './pages/Index';
 import Projects from './pages/Projects';
 import CustomCursor from './components/ui/CustomCursor';
+import EditOverlay from './components/ui/EditOverlay';
+import Preloader from './components/ui/Preloader';
 
 export default function App() {
   const { pathname, hash } = useLocation();
@@ -24,6 +26,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#070707] text-white selection:bg-[#FFDE00] selection:text-black">
+      <Preloader />
+      <EditOverlay />
       <CustomCursor />
       <a 
         href="#main-content" 

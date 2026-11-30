@@ -1,143 +1,57 @@
-import React, { useState } from 'react';
-import { Play, ExternalLink, ArrowUpRight } from 'lucide-react';
-import defaultFallbackImg from '../../assets/images/ai-video-concept.webp';
-import SpotlightCard from '../ui/SpotlightCard';
-import MagneticButton from '../ui/MagneticButton';
+import React, { useRef } from 'react';
+import { Play, ArrowUpRight } from 'lucide-react';
 
-export default function ProjectCard({ project, onOpenVideo }) {
-  const getInitialImage = () => {
-    if (project.thumbnail && typeof project.thumbnail === 'string' && !project.thumbnail.includes('Woman_character')) {
-      return project.thumbnail;
-    }
-    if (typeof project.thumbnail === 'object' && project.thumbnail) {
-      return project.thumbnail;
-    }
-    if (project.youtubeId) {
-      return `https://img.youtube.com/vi/${project.youtubeId}/hqdefault.jpg`;
-    }
-    return defaultFallbackImg;
-  };
-
-  const [imgSrc, setImgSrc] = useState(getInitialImage());
-
-  const handleClick = (e) => {
-    if (project.youtubeId) {
-      e.preventDefault();
-      onOpenVideo(project);
-    }
+/** "Dailies" card — shared by the home grid and /projects. Hover plays previewVideo if set. */
+export default function ProjectCard({ project, index = 0, onOpenVideo, className = '' }) {
+  const vid = useRef(null);
+  const playable = Boolean(project.youtubeId || project.previewVideo);
+  const open = () => {
+    if (playable) onOpenVideo?.({ ...project, src: project.previewVideo });
+    else if (project.projectUrl) window.open(project.projectUrl, '_blank', 'noopener');
   };
 
   return (
-    <article className="project-item group">
-      <SpotlightCard
-        spotlightColor="rgba(255, 222, 0, 0.18)"
-        borderColor="rgba(255, 222, 0, 0.55)"
-        className="rounded-none border border-white/10 hover:border-[#FFDE00] transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-2xl h-full bg-[#0d0d0d]"
+    <article className={`project-item group relative ${className}`}>
+      <button
+        onClick={open}
+        onMouseEnter={() => vid.current?.play().catch(() => {})}
+        onMouseLeave={() => { if (vid.current) { vid.current.pause(); vid.current.currentTime = 0; } }}
+        data-cursor={playable ? 'play' : 'view'}
+        className="block w-full text-left"
+        aria-label={`${playable ? 'Play' : 'View'} ${project.title}`}
       >
-        <div>
-          <div
-            onClick={handleClick}
-            data-cursor={project.youtubeId ? "play" : "case"}
-            className={`relative aspect-[16/10] overflow-hidden bg-black border-b border-white/10 ${
-              project.youtubeId ? 'cursor-pointer' : ''
-            }`}
-          >
-            <img
-              src={imgSrc}
-              alt={project.title}
-              onError={() => {
-                setImgSrc(
-                  project.youtubeId 
-                    ? `https://img.youtube.com/vi/${project.youtubeId}/hqdefault.jpg`
-                    : defaultFallbackImg
-                );
-              }}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              loading="lazy"
-              width="1200"
-              height="800"
-            />
-
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
-
-            <div className="absolute top-4 left-4 flex items-center gap-2">
-              <span className="px-3 py-1 text-[10px] font-black uppercase font-display bg-[#FFDE00] text-black">
-                {project.category}
-              </span>
-              {project.featured && (
-                <span className="px-2 py-0.5 text-[9px] font-mono uppercase bg-black text-[#FFDE00] border border-[#FFDE00]/40 font-bold">
-                  FEATURED
-                </span>
-              )}
-            </div>
-
-            {project.year && (
-              <div className="absolute top-4 right-4">
-                <span className="px-2 py-0.5 text-[10px] font-mono text-white bg-black/80 backdrop-blur-md border border-white/10">
-                  {project.year}
-                </span>
-              </div>
-            )}
-          </div>
-
-          <div className="p-6 sm:p-7 space-y-3">
-            <div className="space-y-1">
-              {project.projectType && (
-                <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 block font-bold">
-                  {project.projectType}
-                </span>
-              )}
-              <h3
-                onClick={handleClick}
-                className={`text-xl font-black text-white group-hover:text-[#FFDE00] transition-colors leading-snug font-display uppercase tracking-tight ${
-                  project.youtubeId ? 'cursor-pointer' : ''
-                }`}
-              >
-                {project.title}
-              </h3>
-            </div>
-
-            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-sans line-clamp-3">
-              {project.description}
-            </p>
-          </div>
-        </div>
-
-        <div className="p-6 sm:p-7 pt-0 border-t border-white/[0.06] mt-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest font-bold">
-              {project.category}
-            </span>
-          </div>
-
-          {project.youtubeId ? (
-            <MagneticButton strength={0.3}>
-              <button
-                type="button"
-                onClick={() => onOpenVideo(project)}
-                className="px-4 py-2 bg-[#FFDE00] hover:bg-[#FFE838] text-black font-display font-black text-[10px] uppercase tracking-wider flex items-center gap-1.5 transition-colors shrink-0 ml-3 active:scale-95 shadow-md"
-              >
-                <span>STREAM</span>
-                <Play className="w-3 h-3 fill-current" />
-              </button>
-            </MagneticButton>
-          ) : project.projectUrl ? (
-            <a
-              href={project.projectUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 bg-[#FFDE00] text-black hover:bg-[#FFE838] transition-colors shrink-0 ml-3"
-              aria-label={`View external project: ${project.title}`}
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          ) : (
-            <div className="text-[10px] font-mono text-zinc-400 uppercase shrink-0 ml-3 font-bold">
-              CASE STUDY
-            </div>
+        <div data-reveal="cut" className="relative aspect-[4/5] sm:aspect-[16/11] overflow-hidden bg-black placeholder-frame">
+          {project.thumbnail && (
+            <img src={project.thumbnail} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')}
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" />
           )}
+          {project.previewVideo && (
+            <video ref={vid} src={project.previewVideo} muted loop playsInline preload="none"
+              className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
+
+          {/* Viewfinder HUD */}
+          <div className="absolute top-3 left-3 right-3 flex justify-between font-mono text-[10px] tracking-widest">
+            <span className="flex items-center gap-1.5 bg-black/60 px-2 py-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-red-500 opacity-0 group-hover:opacity-100 rec-dot" />
+              CLIP {String(index + 1).padStart(3, '0')}
+            </span>
+            <span className="bg-black/60 px-2 py-1 text-white/70">{project.year}</span>
+          </div>
+          <span className="absolute inset-0 m-auto w-16 h-16 grid place-items-center bg-[#FFDE00] text-black scale-0 group-hover:scale-100 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)]">
+            {playable ? <Play className="w-6 h-6 fill-current" /> : <ArrowUpRight className="w-6 h-6" />}
+          </span>
         </div>
-      </SpotlightCard>
+
+        <div className="pt-4 flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <h3 className="font-display font-bold uppercase text-base sm:text-lg leading-tight tracking-tight group-hover:text-[#FFDE00] transition-colors">{project.title}</h3>
+            <p className="mt-1 text-sm text-white/50 line-clamp-2">{project.description}</p>
+          </div>
+          <span className="shrink-0 font-mono text-[10px] tracking-widest border border-white/20 px-2 py-1 text-white/70">{project.category}</span>
+        </div>
+      </button>
     </article>
   );
 }

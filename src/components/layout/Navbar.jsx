@@ -66,11 +66,12 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { name: "Overview", num: "01", type: "anchor", target: "hero" },
-    { name: "Selected Works", num: "02", type: "anchor", target: "works" },
-    { name: "Capabilities", num: "03", type: "anchor", target: "capabilities" },
-    { name: "Narrative", num: "04", type: "anchor", target: "about" },
-    { name: "Archive", num: "05", type: "route", path: "/projects" },
+    { name: "Reel", num: "01", type: "anchor", target: "reel" },
+    { name: "Work", num: "02", type: "anchor", target: "work" },
+    { name: "Social", num: "03", type: "anchor", target: "social" },
+    { name: "Pipeline", num: "04", type: "anchor", target: "expertise" },
+    { name: "About", num: "05", type: "anchor", target: "about" },
+    { name: "All Projects", num: "06", type: "route", path: "/projects" },
   ];
 
   return (
