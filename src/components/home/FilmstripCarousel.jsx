@@ -77,13 +77,13 @@ export default function FilmstripCarousel({ onOpenVideo }) {
           {filmstripVideos.map((film) => (
             <button
               key={film.id}
-              onClick={() => onOpenVideo?.({ title: film.title, src: film.fullSrc || film.src, category: 'Reel', description: film.frameCode })}
+              onClick={() => onOpenVideo?.({ title: film.title, src: film.src, category: 'Reel', description: film.frameCode })}
               data-cursor="open"
               className="film-cell group relative shrink-0 snap-center w-[78vw] sm:w-[52vw] md:w-[38vw] lg:w-[30vw] aspect-[4/3] overflow-hidden bg-black border border-white/10 text-left"
               style={{ '--neg': 1 }}
             >
               <video
-                src={film.src} poster={film.poster} muted loop playsInline preload="none"
+                src={film.src} muted loop playsInline preload="metadata"
                 className="absolute inset-0 w-full h-full object-cover transition-[filter] duration-300 group-hover:!filter-none"
                 style={{ filter: 'invert(var(--neg)) sepia(calc(var(--neg) * .6)) hue-rotate(calc(var(--neg) * 160deg)) saturate(calc(1 - var(--neg) * .5))' }}
               />
