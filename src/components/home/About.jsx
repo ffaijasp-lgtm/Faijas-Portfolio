@@ -45,6 +45,8 @@ export default function About() {
               ['Based in', siteConfig.location],
               ['Status', 'Open to work'],
               ...siteConfig.languages.map((l) => [l.language, l.proficiency]),
+              ['Specialty', 'AI Creator'],
+              ['Focus', 'Digital Marketer'],
             ].map(([k, v]) => (
               <div key={k} className="bg-[#0a0a0a] p-4">
                 <dt className="font-mono text-[10px] uppercase tracking-widest text-white/40">{k}</dt>

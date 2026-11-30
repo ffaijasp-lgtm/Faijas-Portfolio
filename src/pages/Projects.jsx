@@ -53,14 +53,17 @@ export default function Projects() {
   const projectCounts = useMemo(() => {
     const counts = { All: projects.length };
     projects.forEach(p => {
-      counts[p.category] = (counts[p.category] || 0) + 1;
+      const cats = p.categories || [p.category];
+      cats.forEach(c => {
+        counts[c] = (counts[c] || 0) + 1;
+      });
     });
     return counts;
   }, []);
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === "All") return projects;
-    return projects.filter(p => p.category === activeCategory);
+    return projects.filter(p => (p.categories || [p.category]).includes(activeCategory));
   }, [activeCategory]);
 
   return (

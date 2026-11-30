@@ -5,6 +5,9 @@ import { Play, ArrowUpRight } from 'lucide-react';
 export default function ProjectCard({ project, index = 0, onOpenVideo, className = '' }) {
   const vid = useRef(null);
   const playable = Boolean(project.youtubeId || project.previewVideo);
+  const thumbSrc =
+    project.thumbnail ||
+    (project.youtubeId ? `https://i.ytimg.com/vi/${project.youtubeId}/maxresdefault.jpg` : null);
   const open = () => {
     if (playable) onOpenVideo?.({ ...project, src: project.previewVideo });
     else if (project.projectUrl) window.open(project.projectUrl, '_blank', 'noopener');
@@ -21,9 +24,22 @@ export default function ProjectCard({ project, index = 0, onOpenVideo, className
         aria-label={`${playable ? 'Play' : 'View'} ${project.title}`}
       >
         <div data-reveal="cut" className="relative aspect-[4/5] sm:aspect-[16/11] overflow-hidden bg-black placeholder-frame">
-          {project.thumbnail && (
-            <img src={project.thumbnail} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" />
+          {thumbSrc && (
+            <img
+              src={thumbSrc}
+              alt=""
+              loading="lazy"
+              onError={(e) => {
+                const img = e.currentTarget;
+                if (project.youtubeId && !img.dataset.fallback) {
+                  img.dataset.fallback = '1';
+                  img.src = `https://i.ytimg.com/vi/${project.youtubeId}/hqdefault.jpg`;
+                } else {
+                  img.style.display = 'none';
+                }
+              }}
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105"
+            />
           )}
           {project.previewVideo && (
             <video ref={vid} src={project.previewVideo} muted loop playsInline preload="none"
