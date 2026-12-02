@@ -943,8 +943,68 @@ export const projectCategories = [
 ];
 
 /**
- * Home page shows only `featured: true` projects, capped here.
- * Everything else lives on /projects — add as many as you like.
+ * "The dailies." (SCENE 04 — Selected Work) config array.
+ * Edit youtubeId, title, year, or aspectRatio ("16:9" | "9:16") here in CLIP 001–006 order.
+ */
+export const dailiesVideos = [
+  {
+    id: "daily-001",
+    youtubeId: "-rEQePOjpgE",
+    title: "Alhind Gold And Diamonds",
+    category: "Cinematic",
+    description: "Luxury jewellery brand showcase highlighting intricate craftsmanship with rich cinematic lighting and AI visual polish.",
+    year: "2026",
+    aspectRatio: "16:9",
+  },
+  {
+    id: "daily-002",
+    youtubeId: "CZFqz88xajo",
+    title: "Food And Tea 2",
+    category: "Food & Retail",
+    description: "Promotional food and beverage film featuring rich culinary shots and rhythmic pacing.",
+    year: "2026",
+    aspectRatio: "16:9",
+  },
+  {
+    id: "daily-003",
+    youtubeId: "qljQM1cLxzA",
+    title: "SAHIB film",
+    category: "Cinematic",
+    description: "Cinematic AI-directed brand film blending atmospheric framing and narrative flow.",
+    year: "2026",
+    aspectRatio: "16:9",
+  },
+  {
+    id: "daily-004",
+    youtubeId: "CZFqz88xajo",
+    title: "Food And Tea 2",
+    category: "Food & Retail",
+    description: "Promotional food and beverage film featuring rich culinary shots and rhythmic pacing.",
+    year: "2026",
+    aspectRatio: "16:9",
+  },
+  {
+    id: "daily-005",
+    youtubeId: "jxyKPByB55Q",
+    title: "SAVOUREUX",
+    category: "Food & Retail",
+    description: "Vertical short-form culinary showcase crafted for scroll-stopping social engagement.",
+    year: "2026",
+    aspectRatio: "9:16",
+  },
+  {
+    id: "daily-006",
+    youtubeId: "pAmY8sbBUCc",
+    title: "Electro life",
+    category: "Commercial",
+    description: "Dynamic electronics brand commercial blending sleek product visuals, energetic pacing, and AI-driven storytelling.",
+    year: "2026",
+    aspectRatio: "16:9",
+  },
+];
+
+/**
+ * Home page shows the 6 dailies configured above; everything else lives on /projects.
  */
 export const HOME_WORK_LIMIT = 6;
-export const featuredProjects = projects.filter((p) => p.featured).slice(0, HOME_WORK_LIMIT);
+export const featuredProjects = dailiesVideos.slice(0, HOME_WORK_LIMIT);

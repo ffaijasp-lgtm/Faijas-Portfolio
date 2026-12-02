@@ -15,22 +15,28 @@ export default function VideoModal({ video, onClose }) {
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = origOverflow || "auto";
+      document.body.style.overflow = origOverflow;
     };
   }, [video, onClose]);
 
   if (!video) return null;
 
+  const isVertical = video.aspectRatio === "9:16";
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/90 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/90 backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="video-modal-title"
     >
       <div
-        className="relative w-full max-w-5xl bg-zinc-950 border-2 border-[#FFDE00] shadow-2xl overflow-hidden flex flex-col"
+        className={`relative w-full ${
+          isVertical
+            ? "max-w-[min(92vw,420px,calc(72vh*9/16))]"
+            : "max-w-5xl"
+        } bg-zinc-950 border-2 border-[#FFDE00] shadow-2xl overflow-hidden flex flex-col`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 bg-black border-b border-zinc-800 text-xs font-mono gap-3">
@@ -54,10 +60,14 @@ export default function VideoModal({ video, onClose }) {
           </button>
         </div>
 
-        <div className="relative aspect-video w-full bg-black">
+        <div
+          className={`relative w-full bg-black ${
+            isVertical ? "aspect-[9/16]" : "aspect-video"
+          }`}
+        >
           {video.youtubeId ? (
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&modestbranding=1&vq=hd1080&hd=1&playsinline=1`}
+              src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`}
               title={video.title}
               className="w-full h-full border-0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -84,9 +94,9 @@ export default function VideoModal({ video, onClose }) {
           )}
         </div>
 
-        <div className="p-4 sm:p-5 bg-zinc-950 border-t border-zinc-800 flex items-center justify-between gap-3 text-xs">
-          <div>
-            <span className="px-2.5 py-0.5 bg-[#FFDE00] text-black font-display font-black text-[10px] uppercase mr-2">
+        <div className="p-4 sm:p-5 bg-zinc-950 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-2.5 py-0.5 bg-[#FFDE00] text-black font-display font-black text-[10px] uppercase shrink-0">
               {video.category}
             </span>
             <span className="text-zinc-400 font-sans">{video.description}</span>

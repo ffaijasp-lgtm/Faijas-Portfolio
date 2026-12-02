@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { featuredProjects, projects } from '../../js/data/project';
@@ -8,6 +8,7 @@ import ProjectCard from '../projects/ProjectCard';
 /** Home "Selected Work": only featured projects (capped in project.js), rest live on /projects. */
 export default function SelectedWorks({ onOpenVideo }) {
   const root = useRef(null);
+  const [activePreviewId, setActivePreviewId] = useState(null);
   useReveal(root);
 
   return (
@@ -26,9 +27,19 @@ export default function SelectedWorks({ onOpenVideo }) {
           </p>
         </header>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-14 items-start">
           {featuredProjects.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} onOpenVideo={onOpenVideo} className={i % 2 === 1 ? 'sm:mt-24' : ''} />
+            <ProjectCard
+              key={p.id}
+              project={p}
+              index={i}
+              onOpenVideo={onOpenVideo}
+              enableYouTubePreview
+              isPreviewActive={activePreviewId === p.id}
+              onPreviewStart={() => setActivePreviewId(p.id)}
+              onPreviewEnd={() => setActivePreviewId((cur) => (cur === p.id ? null : cur))}
+              className={i % 2 === 1 ? 'sm:mt-24' : ''}
+            />
           ))}
         </div>
 
