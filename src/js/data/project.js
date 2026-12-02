@@ -967,10 +967,10 @@ export const dailiesVideos = [
   },
   {
     id: "daily-003",
-    youtubeId: "qljQM1cLxzA",
-    title: "SAHIB film",
-    category: "Cinematic",
-    description: "Cinematic AI-directed brand film blending atmospheric framing and narrative flow.",
+    youtubeId: "pAmY8sbBUCc",
+    title: "Electro life",
+    category: "Commercial",
+    description: "Dynamic electronics brand commercial blending sleek product visuals, energetic pacing, and AI-driven storytelling.",
     year: "2026",
     aspectRatio: "16:9",
   },
@@ -994,12 +994,12 @@ export const dailiesVideos = [
   },
   {
     id: "daily-006",
-    youtubeId: "pAmY8sbBUCc",
-    title: "Electro life",
-    category: "Commercial",
-    description: "Dynamic electronics brand commercial blending sleek product visuals, energetic pacing, and AI-driven storytelling.",
+    youtubeId: "AbJ6dxZE7kA",
+    title: "Grand Fresh — Retail Reel",
+    category: "Food & Retail",
+    description: "Vibrant supermarket and fresh-produce promo short designed for high scroll-stopping engagement.",
     year: "2026",
-    aspectRatio: "16:9",
+    aspectRatio: "9:16",
   },
 ];
 
