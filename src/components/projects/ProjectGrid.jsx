@@ -1,10 +1,11 @@
-import React, { useLayoutEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import ProjectCard from './ProjectCard';
 import { reducedMotion } from '../../lib/motion';
 
 export default function ProjectGrid({ projects, onOpenVideo }) {
   const grid = useRef(null);
+  const [activePreviewId, setActivePreviewId] = useState(null);
 
   // Quick "cut" wipe whenever the filter changes
   useLayoutEffect(() => {
@@ -20,9 +21,19 @@ export default function ProjectGrid({ projects, onOpenVideo }) {
   }
 
   return (
-    <div ref={grid} className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-12">
+    <div ref={grid} className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-12 items-start">
       {projects.map((p, i) => (
-        <ProjectCard key={p.id} project={p} index={i} onOpenVideo={onOpenVideo} className={i % 3 === 1 ? 'xl:mt-16' : ''} />
+        <ProjectCard
+          key={p.id}
+          project={p}
+          index={i}
+          onOpenVideo={onOpenVideo}
+          enableYouTubePreview
+          isPreviewActive={activePreviewId === p.id}
+          onPreviewStart={() => setActivePreviewId(p.id)}
+          onPreviewEnd={() => setActivePreviewId((cur) => (cur === p.id ? null : cur))}
+          className={i % 3 === 1 ? 'xl:mt-16' : ''}
+        />
       ))}
     </div>
   );
