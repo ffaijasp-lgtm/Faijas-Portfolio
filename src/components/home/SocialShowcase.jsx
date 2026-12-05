@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Instagram, Facebook, Heart, MessageCircle, Send, Eye, TrendingUp } from 'lucide-react';
 import { featuredSocials } from '../../js/data/socials';
@@ -47,27 +47,66 @@ function Growth({ g }) {
 }
 
 /** The "app screen": stacked reel on phones, split post + insights on tablet/laptop. */
-function Screen({ item }) {
+function Screen({ item, sectionRef }) {
   const { Icon, name, tint } = PLATFORM[item.platform] || PLATFORM.instagram;
   const stats = [[Eye, 'views'], [Heart, 'likes'], [MessageCircle, 'comments'], [Send, 'shares']];
+  const videoRef = useRef(null);
+  const isInViewRef = useRef(false);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    const target = sectionRef?.current || v;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isInViewRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(target);
+    return () => io.disconnect();
+  }, [item.video, sectionRef]);
+
   return (
     <div className="screen-inner h-full w-full bg-[#0b0b0b] text-white flex flex-col md:grid md:grid-cols-[1.15fr_1fr] overflow-hidden">
-      <div className="relative flex-1 md:h-full min-h-0 placeholder-frame">
-        {item.video ? <video src={item.video} autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover" />
+      <div className={`relative flex-1 md:h-full min-h-0 ${item.video || item.thumbnail ? 'bg-black' : 'placeholder-frame'}`}>
+        {item.video ? (
+          <video
+            ref={videoRef}
+            src={item.video}
+            poster={item.thumbnail || undefined}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            onCanPlay={() => {
+              if (isInViewRef.current) videoRef.current?.play().catch(() => {});
+            }}
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+        )
           : item.thumbnail ? <img src={item.thumbnail} alt="" className="absolute inset-0 w-full h-full object-cover" />
           : <div className="absolute inset-0 grid place-items-center font-mono text-[10px] tracking-widest text-white/30">YOUR {item.format.toUpperCase()} HERE</div>}
-        <div className="absolute top-0 inset-x-0 p-3 pt-8 md:pt-3 flex items-center gap-2 bg-gradient-to-b from-black/70 to-transparent">
+        <div className="absolute top-0 inset-x-0 z-10 p-3 pt-8 md:pt-3 flex items-center gap-2 bg-gradient-to-b from-black/80 via-black/40 to-transparent">
           <span className={`w-7 h-7 shrink-0 rounded-full p-[2px] bg-gradient-to-tr ${tint}`}><span className="w-full h-full rounded-full bg-black grid place-items-center"><Icon className="w-3.5 h-3.5" /></span></span>
           <span className="text-xs font-semibold truncate">{item.account}</span>
           <span className="ml-auto font-mono text-[9px] uppercase bg-white/10 px-1.5 py-0.5">{item.format}</span>
         </div>
         {/* Phone only: reel-style action column */}
-        <div className="md:hidden absolute right-2 bottom-3 flex flex-col gap-3 text-center">
+        <div className="md:hidden absolute right-2 bottom-3 z-10 flex flex-col gap-3 text-center">
           {stats.map(([I, k]) => (
             <div key={k} className="flex flex-col items-center"><I className="w-5 h-5" /><span data-count={item.stats[k]} className="text-[10px] font-bold">0</span></div>
           ))}
         </div>
-        <p className="md:hidden absolute left-3 right-12 bottom-3 text-[11px] leading-snug text-white/90 line-clamp-2">{item.caption}</p>
+        <p className="md:hidden absolute left-3 right-12 bottom-3 z-10 text-[11px] leading-snug text-white/90 line-clamp-2">{item.caption}</p>
       </div>
 
       <div className="p-3 md:p-5 lg:p-6 flex flex-col justify-center gap-3 md:gap-5 border-t md:border-t-0 md:border-l border-white/10">
@@ -162,7 +201,7 @@ export default function SocialShowcase() {
         </div>
 
         <div className="lg:col-span-8" ref={screen}>
-          <Device><Screen key={item.id} item={item} /></Device>
+          <Device><Screen key={item.id} item={item} sectionRef={root} /></Device>
         </div>
       </div>
     </section>

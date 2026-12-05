@@ -1,3 +1,5 @@
+import faijasIntroVideo from '../../assets/video/faijas_intro_9x16.mp4';
+
 /**
  * Social growth showcase (home page "Social Growth" section).
  *
@@ -20,7 +22,7 @@ export const socials = [
     account: "@brand.placeholder",
     caption: "AI-generated product reveal — 15s teaser edited in CapCut.",
     thumbnail: null,
-    video: null,
+    video: faijasIntroVideo,
     stats: { views: 128400, likes: 9200, comments: 412, shares: 1350 },
     growth: { before: 2100, after: 4800, period: "30 days" },
     featured: true,
