@@ -1,13 +1,13 @@
-import faijasIntroVideo from '../../assets/video/faijas_intro_9x16.mp4';
-
 /**
  * Social growth showcase (home page "Social Growth" section).
  *
  * Shows RESULTS of campaigns you ran — no outbound links.
  * - platform: "instagram" | "facebook"
  * - format:   "reel" | "post" | "carousel"
- * - thumbnail: imported image, external URL, or null (shows a placeholder frame)
+ * - thumbnail: imported image, external URL, or null (falls back to YouTube thumbnail or placeholder frame)
  * - video: optional mp4/webm URL that plays inside the device mockup
+ * - youtubeDesktopId: optional YouTube video ID (16:9) shown inside the tablet/laptop mockup (>= 768px)
+ * - youtubeMobileId:  optional YouTube video/Short ID (9:16) shown inside the phone mockup (< 768px)
  * - stats: raw numbers (they get formatted + counted up automatically)
  * - growth: follower count before → after the campaign (drives the growth line)
  * - featured: true to show on home (max HOME_SOCIAL_LIMIT)
@@ -22,7 +22,9 @@ export const socials = [
     account: "@brand.placeholder",
     caption: "AI-generated product reveal — 15s teaser edited in CapCut.",
     thumbnail: null,
-    video: faijasIntroVideo,
+    video: null,
+    youtubeDesktopId: "bsRdDJxhX3Y",
+    youtubeMobileId: "Is0vfYdd-0k",
     stats: { views: 128400, likes: 9200, comments: 412, shares: 1350 },
     growth: { before: 2100, after: 4800, period: "30 days" },
     featured: true,
