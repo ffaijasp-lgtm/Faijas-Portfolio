@@ -49,7 +49,7 @@ function buildYoutubeEmbedUrl(videoId) {
     disablekb: '1',
     enablejsapi: '1',
   });
-  if (typeof window !== 'undefined' && window.location?.origin) {
+  if (typeof window !== 'undefined' && window.location?.origin?.startsWith('http')) {
     params.set('origin', window.location.origin);
   }
   return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
@@ -57,7 +57,7 @@ function buildYoutubeEmbedUrl(videoId) {
 
 function useMediaQuery(query) {
   const [matches, setMatches] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia(query).matches : true
+    typeof window !== 'undefined' ? window.matchMedia(query).matches : false
   );
 
   useEffect(() => {
@@ -79,8 +79,8 @@ function useMediaQuery(query) {
 const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : String(Math.round(n)));
 const pct = (g) => Math.round(((g.after - g.before) / g.before) * 100);
 const PLATFORM = {
-  instagram: { Icon: Instagram, name: 'Instagram', tint: 'from-[#feda75] via-[#d62976] to-[#4f5bd5]' },
-  facebook: { Icon: Facebook, name: 'Facebook', tint: 'from-[#1877F2] to-[#0b4fb3]' },
+  instagram: { Icon: Instagram, tint: 'from-[#feda75] via-[#d62976] to-[#4f5bd5]' },
+  facebook: { Icon: Facebook, tint: 'from-[#1877F2] to-[#0b4fb3]' },
 };
 
 /** Counts every [data-count] inside `scope` from 0 up to its value. */
@@ -207,6 +207,10 @@ function YouTubeEmbed({ videoId, aspect, poster, title, sectionRef }) {
           onStateChange: (event) => {
             if (cancelled) return;
             if (event.data === YT.PlayerState?.PLAYING) {
+              if (!isInViewRef.current) {
+                event.target.pauseVideo?.();
+                return;
+              }
               hasPlayedRef.current = true;
               clearTimeout(fallbackTimerRef.current);
               fallbackTimerRef.current = setTimeout(() => {
@@ -235,21 +239,40 @@ function YouTubeEmbed({ videoId, aspect, poster, title, sectionRef }) {
     };
   }, [videoId, sectionRef]);
 
-  const coverStyle =
-    aspect === '16:9'
-      ? {
-          width: 'max(100cqw, calc(100cqh * 16 / 9))',
-          height: 'max(100cqh, calc(100cqw * 9 / 16))',
-          transform: 'translate(-50%, -50%) scale(1.12)',
+  const isLandscape = aspect === '16:9';
+  const coverStyle = !isLandscape
+    ? {
+        aspectRatio: '9 / 16',
+        width: 'max(100cqw, calc(100cqh * 9 / 16))',
+        height: 'max(100cqh, calc(100cqw * 16 / 9))',
+        transform: 'translate(-50%, -50%) scale(1.12)',
+      }
+    : null;
+
+  const iframeEl = (
+    <iframe
+      ref={iframeRef}
+      id={iframeId}
+      src={embedUrl}
+      title={title}
+      tabIndex={-1}
+      allow="autoplay; encrypted-media; picture-in-picture"
+      referrerPolicy="strict-origin-when-cross-origin"
+      onLoad={() => {
+        if (!hasPlayedRef.current && isInViewRef.current && !playerReadyRef.current) {
+          clearTimeout(fallbackTimerRef.current);
+          fallbackTimerRef.current = setTimeout(() => setIsReady(true), 1800);
         }
-      : {
-          width: 'max(100cqw, calc(100cqh * 9 / 16))',
-          height: 'max(100cqh, calc(100cqw * 16 / 9))',
-          transform: 'translate(-50%, -50%) scale(1.12)',
-        };
+      }}
+      className="pointer-events-none absolute inset-0 w-full h-full border-0"
+    />
+  );
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-black placeholder-frame" style={{ containerType: 'size' }}>
+    <div
+      className="absolute inset-0 overflow-hidden bg-black placeholder-frame"
+      style={isLandscape ? undefined : { containerType: 'size' }}
+    >
       {posterSrc && (
         <img
           src={posterSrc}
@@ -266,8 +289,12 @@ function YouTubeEmbed({ videoId, aspect, poster, title, sectionRef }) {
               setPosterHidden(true);
             }
           }}
-          className={`absolute inset-0 z-0 w-full h-full object-cover object-center ${
-            posterFallback ? 'scale-[1.35]' : ''
+          className={`absolute inset-0 z-0 w-full h-full ${
+            isLandscape
+              ? posterFallback
+                ? 'object-cover object-center scale-[1.35]'
+                : ''
+              : `object-cover object-center ${posterFallback ? 'scale-[1.35]' : ''}`
           }`}
         />
       )}
@@ -277,23 +304,13 @@ function YouTubeEmbed({ videoId, aspect, poster, title, sectionRef }) {
           isReady ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        <iframe
-          ref={iframeRef}
-          id={iframeId}
-          src={embedUrl}
-          title={title}
-          tabIndex={-1}
-          allow="autoplay; encrypted-media; picture-in-picture"
-          referrerPolicy="strict-origin-when-cross-origin"
-          onLoad={() => {
-            if (!hasPlayedRef.current && isInViewRef.current && !playerReadyRef.current) {
-              clearTimeout(fallbackTimerRef.current);
-              fallbackTimerRef.current = setTimeout(() => setIsReady(true), 1800);
-            }
-          }}
-          className="pointer-events-none absolute left-1/2 top-1/2 border-0"
-          style={coverStyle}
-        />
+        {isLandscape ? (
+          iframeEl
+        ) : (
+          <div className="pointer-events-none absolute left-1/2 top-1/2" style={coverStyle}>
+            {iframeEl}
+          </div>
+        )}
       </div>
 
       {/* Transparent click-shield overlay so interactions never trigger YouTube UI */}
@@ -302,16 +319,16 @@ function YouTubeEmbed({ videoId, aspect, poster, title, sectionRef }) {
   );
 }
 
-/** The "app screen": full-bleed reel on mobile, split post + insights on tablet/laptop. */
+/** The "app screen": full-bleed 16:9 showreel on desktop, phone reel/insights on mobile. */
 function Screen({ item, sectionRef, isDesktop }) {
-  const { Icon, name, tint } = PLATFORM[item.platform] || PLATFORM.instagram;
+  const { Icon, tint } = PLATFORM[item.platform] || PLATFORM.instagram;
   const stats = [[Eye, 'views'], [Heart, 'likes'], [MessageCircle, 'comments'], [Send, 'shares']];
   const videoRef = useRef(null);
   const isInViewRef = useRef(false);
 
   const activeYoutubeId = isDesktop ? item.youtubeDesktopId : item.youtubeMobileId;
   const hasYoutube = Boolean(activeYoutubeId);
-  const hideMobileInsights = !isDesktop && hasYoutube;
+  const showMobileGrowth = !isDesktop && !hasYoutube;
 
   useEffect(() => {
     const v = videoRef.current;
@@ -335,15 +352,23 @@ function Screen({ item, sectionRef, isDesktop }) {
   }, [item.video, sectionRef]);
 
   return (
-    <div className="screen-inner h-full w-full bg-[#0b0b0b] text-white flex flex-col md:grid md:grid-cols-[1.15fr_1fr] overflow-hidden">
-      <div className={`relative flex-1 md:h-full min-h-0 overflow-hidden ${hasYoutube || item.video || item.thumbnail ? 'bg-black' : 'placeholder-frame'}`}>
+    <div
+      className={`screen-inner h-full w-full md:absolute md:inset-0 bg-[#0b0b0b] text-white overflow-hidden ${
+        isDesktop ? 'relative' : 'flex flex-col'
+      }`}
+    >
+      <div
+        className={`relative overflow-hidden ${
+          isDesktop ? 'h-full w-full' : 'flex-1 min-h-0'
+        } ${hasYoutube || item.video || item.thumbnail ? 'bg-black' : 'placeholder-frame'}`}
+      >
         {hasYoutube ? (
           <YouTubeEmbed
             key={`${item.id}-${activeYoutubeId}`}
             videoId={activeYoutubeId}
             aspect={isDesktop ? '16:9' : '9:16'}
             poster={item.thumbnail}
-            title={`${item.account} ${isDesktop ? 'desktop' : 'mobile'} showcase video`}
+            title={isDesktop ? 'Portfolio showreel' : `${item.account} mobile showcase video`}
             sectionRef={sectionRef}
           />
         ) : item.video ? (
@@ -373,29 +398,25 @@ function Screen({ item, sectionRef, isDesktop }) {
               <span className="ml-auto font-mono text-[9px] uppercase bg-white/10 px-1.5 py-0.5">{item.format}</span>
             </div>
             {/* Phone only: reel-style action column */}
-            <div className="md:hidden absolute right-2 bottom-3 z-10 flex flex-col gap-3 text-center">
-              {stats.map(([I, k]) => (
-                <div key={k} className="flex flex-col items-center"><I className="w-5 h-5" /><span data-count={item.stats[k]} className="text-[10px] font-bold">0</span></div>
-              ))}
-            </div>
-            <p className="md:hidden absolute left-3 right-12 bottom-3 z-10 text-[11px] leading-snug text-white/90 line-clamp-2">{item.caption}</p>
+            {!isDesktop && (
+              <>
+                <div className="absolute right-2 bottom-3 z-10 flex flex-col gap-3 text-center">
+                  {stats.map(([I, k]) => (
+                    <div key={k} className="flex flex-col items-center"><I className="w-5 h-5" /><span data-count={item.stats[k]} className="text-[10px] font-bold">0</span></div>
+                  ))}
+                </div>
+                <p className="absolute left-3 right-12 bottom-3 z-10 text-[11px] leading-snug text-white/90 line-clamp-2">{item.caption}</p>
+              </>
+            )}
           </>
         )}
       </div>
 
-      <div className={`${hideMobileInsights ? 'hidden md:flex' : 'flex'} p-3 md:p-5 lg:p-6 flex-col justify-center gap-3 md:gap-5 border-t md:border-t-0 md:border-l border-white/10`}>
-        <div className="hidden md:flex items-center gap-2 text-xs text-white/60"><Icon className="w-4 h-4" /> {name} Insights</div>
-        <p className="hidden md:block text-sm text-white/80 leading-relaxed line-clamp-3">{item.caption}</p>
-        <div className="hidden md:grid grid-cols-2 gap-2">
-          {stats.map(([I, k]) => (
-            <div key={k} className="bg-white/[0.04] border border-white/10 p-2.5 lg:p-3">
-              <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-white/50"><I className="w-3 h-3" />{k}</div>
-              <div data-count={item.stats[k]} className="font-display font-black text-lg lg:text-2xl mt-1 tabular-nums">0</div>
-            </div>
-          ))}
+      {showMobileGrowth && (
+        <div className="flex p-3 flex-col justify-center gap-3 border-t border-white/10">
+          <Growth g={item.growth} />
         </div>
-        <Growth g={item.growth} />
-      </div>
+      )}
     </div>
   );
 }
@@ -406,12 +427,12 @@ function Device({ children }) {
     <div className="device mx-auto w-full flex flex-col items-center">
       <div className="relative bg-[#1a1a1a] border border-white/15 shadow-[0_40px_120px_-30px_rgba(255,222,0,.25)]
         w-[min(78vw,320px)] aspect-[9/19] rounded-[2.6rem] p-2.5
-        md:w-full md:max-w-[640px] md:aspect-[4/3] md:rounded-[1.8rem] md:p-4
-        lg:max-w-none lg:w-[89%] lg:aspect-[16/10] lg:rounded-t-[1.2rem] lg:rounded-b-none lg:p-3">
+        md:w-full md:max-w-[640px] md:aspect-auto md:rounded-[1.8rem] md:p-4
+        lg:max-w-none lg:w-[89%] lg:rounded-t-[1.2rem] lg:rounded-b-none lg:p-3">
         <span className="absolute left-1/2 -translate-x-1/2 top-4 w-20 h-5 rounded-full bg-black z-10 md:hidden" />
         <span className="hidden md:block absolute left-1/2 -translate-x-1/2 top-1.5 lg:top-1 w-1.5 h-1.5 rounded-full bg-white/20" />
         <div
-          className="relative isolate h-full w-full overflow-hidden rounded-[2rem] md:rounded-[0.9rem] lg:rounded-[0.4rem] bg-black"
+          className="relative isolate h-full w-full md:h-auto md:aspect-video overflow-hidden rounded-[2rem] md:rounded-[0.9rem] lg:rounded-[0.4rem] bg-black"
           style={{ WebkitMaskImage: '-webkit-radial-gradient(white, black)' }}
         >
           {children}
@@ -444,15 +465,17 @@ export default function SocialShowcase() {
     const ctx = gsap.context(() => {
       if (reducedMotion()) return;
       gsap.fromTo('.screen-inner', { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 0.7, ease: 'expo.inOut' });
-      gsap.fromTo('.growth-line', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, ease: 'expo.out', delay: 0.3 });
+      if (screen.current.querySelector('.growth-line')) {
+        gsap.fromTo('.growth-line', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, ease: 'expo.out', delay: 0.3 });
+      }
     }, screen);
     if (isOnScreen(root.current)) countUp(screen.current);
     return () => ctx.revert();
   }, [active]);
 
-  // Recount when resizing from mobile to desktop reveals the Insights panel
+  // Recount when switching into mobile view reveals mobile Growth stats
   useEffect(() => {
-    if (isDesktop && screen.current && isOnScreen(root.current)) {
+    if (!isDesktop && screen.current && isOnScreen(root.current)) {
       countUp(screen.current);
     }
   }, [isDesktop]);
