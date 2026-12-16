@@ -1,12 +1,14 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Index from './pages/Index';
-import Projects from './pages/Projects';
 import CustomCursor from './components/ui/CustomCursor';
 import EditOverlay from './components/ui/EditOverlay';
 import Preloader from './components/ui/Preloader';
+
+const Projects = lazy(() => import('./pages/Projects'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 export default function App() {
   const { pathname, hash } = useLocation();
@@ -39,10 +41,13 @@ export default function App() {
       <Navbar />
       
       <div className="flex-1">
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/projects" element={<Projects />} />
-        </Routes>
+        <Suspense fallback={<div className="min-h-screen bg-[#070707]" />}>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </div>
 
       <Footer />

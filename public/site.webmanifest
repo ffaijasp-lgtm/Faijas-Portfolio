@@ -1,0 +1,17 @@
+{
+  "name": "Faijas P — Digital Marketer & AI Content Creator",
+  "short_name": "Faijas P",
+  "description": "Portfolio of Faijas P, Digital Marketer and AI Content Creator in Wayanad, Kerala specializing in AI video production, social media campaigns, SEO, Meta Ads, and Google Ads.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070707",
+  "theme_color": "#FFDE00",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

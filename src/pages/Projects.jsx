@@ -8,46 +8,26 @@ import DecryptedText from '../components/ui/DecryptedText';
 import MagneticButton from '../components/ui/MagneticButton';
 import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { applyPageSeo } from '../lib/seo';
+import { buildProjectsSchema } from '../lib/schema';
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeVideo, setActiveVideo] = useState(null);
 
   useEffect(() => {
-    document.title = `Projects & Campaigns — ${siteConfig.name}`;
-    
-    let desc = document.querySelector('meta[name="description"]');
-    if (desc) {
-      desc.setAttribute('content', `Browse selected digital marketing campaigns, AI video concepts, generative brand art, and SEO architecture by ${siteConfig.name}.`);
-    }
+    applyPageSeo({
+      title: `Projects & Campaigns — ${siteConfig.name}`,
+      description: `Browse ${projects.length} AI video commercials, brand films, fashion reels, food & retail campaigns, and AI influencer productions by ${siteConfig.name}.`,
+      path: '/projects',
+      keywords:
+        'Faijas P projects, AI video commercials, brand films, AI influencer reels, digital marketing campaigns, Wayanad, Kerala',
+      ogType: 'website',
+      imageAlt: `Projects & Campaigns Archive — ${siteConfig.name}`,
+      schema: buildProjectsSchema(),
+    });
 
     window.scrollTo(0, 0);
-
-    const structuredData = {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": `Projects & Portfolio — ${siteConfig.name}`,
-      "description": `Collection of digital marketing, AI video, and creative campaigns by ${siteConfig.name}.`,
-      "url": `${siteConfig.seo.siteUrl}/projects`,
-      "creator": {
-        "@type": "Person",
-        "name": siteConfig.name
-      }
-    };
-
-    let script = document.getElementById('json-ld-collection');
-    if (!script) {
-      script = document.createElement('script');
-      script.id = 'json-ld-collection';
-      script.type = 'application/ld+json';
-      document.head.appendChild(script);
-    }
-    script.text = JSON.stringify(structuredData);
-
-    return () => {
-      const el = document.getElementById('json-ld-collection');
-      if (el) el.remove();
-    };
   }, []);
 
   const projectCounts = useMemo(() => {

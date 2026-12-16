@@ -82,8 +82,9 @@ export default function ProjectCard({
           {thumbSrc && (
             <img
               src={thumbSrc}
-              alt=""
+              alt={`${project.title} — ${project.category} video thumbnail`}
               loading="lazy"
+              decoding="async"
               onError={(e) => {
                 const img = e.currentTarget;
                 if (project.youtubeId && !img.dataset.fallback) {

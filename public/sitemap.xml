@@ -1,15 +1,308 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://faijas-portfolio.vercel.app/</loc>
-    <lastmod>2026-10-23</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://faijas.vercel.app/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://faijas.vercel.app/og-image.jpg</image:loc>
+      <image:title>Faijas P — Digital Marketer &amp; AI Content Creator</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/-rEQePOjpgE/hqdefault.jpg</image:loc>
+      <image:title>Alhind Gold And Diamonds</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/CZFqz88xajo/hqdefault.jpg</image:loc>
+      <image:title>Food And Tea 2</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/pAmY8sbBUCc/hqdefault.jpg</image:loc>
+      <image:title>Electro life</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/hOiLGPXxrWc/hqdefault.jpg</image:loc>
+      <image:title>Haji Home Decor — Film II</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/jxyKPByB55Q/hqdefault.jpg</image:loc>
+      <image:title>SAVOUREUX</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/AbJ6dxZE7kA/hqdefault.jpg</image:loc>
+      <image:title>Grand Fresh — Retail Reel</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://faijas-portfolio.vercel.app/projects</loc>
-    <lastmod>2026-10-23</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://faijas.vercel.app/projects</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/Gf6aa8eyM8Y/hqdefault.jpg</image:loc>
+      <image:title>Cinematic Film Production</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/-rEQePOjpgE/hqdefault.jpg</image:loc>
+      <image:title>Alhind Gold and Diamonds</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/q52TpiSTA-0/hqdefault.jpg</image:loc>
+      <image:title>LuLu — Brand Visual Reel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/UgW39yqrxyo/hqdefault.jpg</image:loc>
+      <image:title>Nidhin&apos;s RN Training</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/NvtiUDWpP7A/hqdefault.jpg</image:loc>
+      <image:title>Nesto — Promotional Short</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/wOzStNmSTBE/hqdefault.jpg</image:loc>
+      <image:title>JGC Group</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/JpcPY1siw1U/hqdefault.jpg</image:loc>
+      <image:title>Odyssia — Footwear Campaign</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/wPOaCnT5BX8/hqdefault.jpg</image:loc>
+      <image:title>Odyssia — Style Edition</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/vx3IEWNaG0E/hqdefault.jpg</image:loc>
+      <image:title>Bhoomika — Visual Showcase</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/pAmY8sbBUCc/hqdefault.jpg</image:loc>
+      <image:title>Electro Life</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/hOiLGPXxrWc/hqdefault.jpg</image:loc>
+      <image:title>Haji Home Decor — Film II</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/7A9Tb92iTrA/hqdefault.jpg</image:loc>
+      <image:title>Cup Chai — Cafe Reel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/e7JqRnef78U/hqdefault.jpg</image:loc>
+      <image:title>Spiceroute — Culinary Short</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/AbJ6dxZE7kA/hqdefault.jpg</image:loc>
+      <image:title>Grand Fresh — Retail Reel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/V4bPQZQN5Eg/hqdefault.jpg</image:loc>
+      <image:title>MES — AI Presenter Reel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/PoS6v7zYmCU/hqdefault.jpg</image:loc>
+      <image:title>Samanwaya Speech</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/MmA_llYvIl0/hqdefault.jpg</image:loc>
+      <image:title>MS Life 600+ CRS TMT</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/wFOJsl1sO_4/hqdefault.jpg</image:loc>
+      <image:title>Wild Arabia</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/CZFqz88xajo/hqdefault.jpg</image:loc>
+      <image:title>CINEMATIC AD FILM</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/jxyKPByB55Q/hqdefault.jpg</image:loc>
+      <image:title>CINEMATIC SHORT</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/UpPjQT1w51o/hqdefault.jpg</image:loc>
+      <image:title>Amrutika</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/aacVfl2hdSA/hqdefault.jpg</image:loc>
+      <image:title>Layali</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/G3dilJgEeao/hqdefault.jpg</image:loc>
+      <image:title>KB Perfume — Signature Reel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/G5uGAYsXrrQ/hqdefault.jpg</image:loc>
+      <image:title>Melona</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/p6qy3B4ci08/hqdefault.jpg</image:loc>
+      <image:title>KB Perfume — Essence Edition</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/_lkUbAYs9w0/hqdefault.jpg</image:loc>
+      <image:title>Alankritha</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/B60xRi8vYIE/hqdefault.jpg</image:loc>
+      <image:title>Clicx</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/qiIXLyGm3Vs/hqdefault.jpg</image:loc>
+      <image:title>Essenza Reopening</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/9kjGPGo8Yi0/hqdefault.jpg</image:loc>
+      <image:title>Rajakumari — Brand Promo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/BcLMNG27B2k/hqdefault.jpg</image:loc>
+      <image:title>Rajakumari — Eid Campaign</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/i8assB9i-1s/hqdefault.jpg</image:loc>
+      <image:title>Shaj&apos;s Signature — Promo I</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/MJ3uzjJ3OWk/hqdefault.jpg</image:loc>
+      <image:title>Shaj&apos;s Signature — Promo II</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/EjOJxc3p3t8/hqdefault.jpg</image:loc>
+      <image:title>Modern Advertising</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/-kt5NmR_vhg/hqdefault.jpg</image:loc>
+      <image:title>Tesla — Concept Commercial II</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/sNAQmaoFSU4/hqdefault.jpg</image:loc>
+      <image:title>Dream Mantraa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/0w88bG-hKTc/hqdefault.jpg</image:loc>
+      <image:title>Fly Wheels</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/ql4aQocLzDo/hqdefault.jpg</image:loc>
+      <image:title>P&amp;A — Brand Film II</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/wGc1_vozHYc/hqdefault.jpg</image:loc>
+      <image:title>IndianOil — Brand Film</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/2mgi8MILWDU/hqdefault.jpg</image:loc>
+      <image:title>P&amp;A — Brand Film</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/zOK9LlcBRYg/hqdefault.jpg</image:loc>
+      <image:title>Christ International — Brand Reel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/mXY1YoueFxs/hqdefault.jpg</image:loc>
+      <image:title>Christ International — Malta Program</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/FDs2X-lxVw4/hqdefault.jpg</image:loc>
+      <image:title>Christ International — Campaign IV</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/jcdbKjaHN_k/hqdefault.jpg</image:loc>
+      <image:title>Trendex — Brand Short</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/CUC5v4DdW0M/hqdefault.jpg</image:loc>
+      <image:title>MR Enterprises</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/qnXjnQN9880/hqdefault.jpg</image:loc>
+      <image:title>TVS — Brand &amp; AI Showcase</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/kH64jlbmqzs/hqdefault.jpg</image:loc>
+      <image:title>Zanky&apos;s</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/Bf9KLj-Ub44/hqdefault.jpg</image:loc>
+      <image:title>Mathai&apos;s Resto Cafe</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/pjgJbUJ5w0c/hqdefault.jpg</image:loc>
+      <image:title>Nahdi Marathahalli</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/aDEir2TpvO4/hqdefault.jpg</image:loc>
+      <image:title>Spiceroute — Dining Edition</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/zynbAqala-8/hqdefault.jpg</image:loc>
+      <image:title>Mathai&apos;s Bakery</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/KnnfAwwX1sM/hqdefault.jpg</image:loc>
+      <image:title>Grand Fresh — Campaign III</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/5b3wbaKxQE0/hqdefault.jpg</image:loc>
+      <image:title>Grand Fresh — Store Showcase</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/BYnx16zfxaI/hqdefault.jpg</image:loc>
+      <image:title>Chickbuk</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/9OgTna9wxgM/hqdefault.jpg</image:loc>
+      <image:title>PTM — AI Influencer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/ruQe-owepRw/hqdefault.jpg</image:loc>
+      <image:title>Glaciotech Innovations</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/aCuPOS3j960/hqdefault.jpg</image:loc>
+      <image:title>De Lujan</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/9EAIn0BZqcs/hqdefault.jpg</image:loc>
+      <image:title>MAPAC 5</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/JtAN1lR7zvg/hqdefault.jpg</image:loc>
+      <image:title>Brothers Group</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/t5wqarXGVTA/hqdefault.jpg</image:loc>
+      <image:title>Anand TV Film Awards</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/0aadmtZQO5k/hqdefault.jpg</image:loc>
+      <image:title>The Village Capital</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/vrDQz7I-VjA/hqdefault.jpg</image:loc>
+      <image:title>Manahal Builders &amp; Developers</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/nmgXHDJSXqE/hqdefault.jpg</image:loc>
+      <image:title>Avera — AI Campaign</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/Hh1B6BgmheI/hqdefault.jpg</image:loc>
+      <image:title>Mr. Kitchen</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/WFIC3dXgtcE/hqdefault.jpg</image:loc>
+      <image:title>Dalmia</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/RiHbjo7IFuw/hqdefault.jpg</image:loc>
+      <image:title>SBI — AI Campaign II</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ytimg.com/vi/QX531bmAPhg/hqdefault.jpg</image:loc>
+      <image:title>RJ — AI Presenter III</image:title>
+    </image:image>
   </url>
 </urlset>

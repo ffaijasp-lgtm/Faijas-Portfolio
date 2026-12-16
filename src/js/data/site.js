@@ -13,7 +13,7 @@ export const siteConfig = {
   },
 
   seo: {
-    siteUrl: "https://faijas-portfolio.vercel.app",
+    siteUrl: "https://faijas.vercel.app",
     ogImage: "/og-image.jpg",
     defaultTitle: "Faijas P — Digital Marketer & AI Content Creator",
     defaultDescription: "Portfolio of Faijas P: Digital Marketer and AI Content Creator specializing in social media campaigns, AI video & image creation, SEO, and paid performance advertising.",

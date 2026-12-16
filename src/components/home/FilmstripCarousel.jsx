@@ -29,19 +29,30 @@ export default function FilmstripCarousel({ onOpenVideo }) {
     return () => mm.revert();
   }, []);
 
-  // Only decode/play videos that are visible on screen
+  // Defer video metadata/stream loading until each cell nears the viewport; play only while visible
   useEffect(() => {
     const el = track.current;
     if (!el) return;
+
+    const videos = Array.from(el.querySelectorAll('video'));
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
           const v = e.target;
-          e.isIntersecting ? v.play().catch(() => {}) : v.pause();
+          if (e.isIntersecting) {
+            if (v.preload === 'none') v.preload = 'metadata';
+            if (e.intersectionRatio >= 0.15) {
+              v.play().catch(() => {});
+            } else {
+              v.pause();
+            }
+          } else {
+            v.pause();
+          }
         }),
-      { threshold: 0.2 }
+      { rootMargin: '0px 250px', threshold: [0, 0.15] }
     );
-    el.querySelectorAll('video').forEach((v) => io.observe(v));
+    videos.forEach((v) => io.observe(v));
     return () => io.disconnect();
   }, []);
 
@@ -77,7 +88,7 @@ export default function FilmstripCarousel({ onOpenVideo }) {
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="none"
                 className="absolute inset-0 w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />

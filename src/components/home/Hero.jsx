@@ -40,9 +40,13 @@ export default function Hero({ onOpenVideo }) {
 
       <div className="relative z-10 h-full max-w-[1600px] mx-auto px-5 sm:px-10 flex flex-col justify-end pb-14 sm:pb-20">
         <p className="hero-fade font-mono text-[11px] sm:text-xs tracking-[0.3em] text-[#FFDE00] mb-4">{siteConfig.role.toUpperCase()}</p>
-        <h1 className="hero-title font-display font-black uppercase leading-[0.85] tracking-tighter text-[18vw] sm:text-[15vw] lg:text-[12.5vw]">
-          <span className="block overflow-hidden">{chars(first)}</span>
-          <span className="block overflow-hidden">
+        <h1
+          aria-label={`${siteConfig.name} — ${siteConfig.role}`}
+          className="hero-title font-display font-black uppercase leading-[0.85] tracking-tighter text-[18vw] sm:text-[15vw] lg:text-[12.5vw]"
+        >
+          <span className="sr-only">{siteConfig.name} — {siteConfig.role}</span>
+          <span className="block overflow-hidden" aria-hidden="true">{chars(first)}</span>
+          <span className="block overflow-hidden" aria-hidden="true">
             {chars(rest.join(' '))}
             <span className="hero-char inline-block font-serif italic font-normal normal-case text-[#FFDE00] tracking-normal ml-[0.08em]">.</span>
           </span>

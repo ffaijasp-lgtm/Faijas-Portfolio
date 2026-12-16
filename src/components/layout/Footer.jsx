@@ -20,7 +20,7 @@ export default function Footer() {
           <Link to="/projects" className="hover:text-[#FFDE00]">ALL PROJECTS</Link>
           <a href={siteConfig.links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[#FFDE00]">LINKEDIN</a>
         </nav>
-        <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="md:justify-self-end inline-flex items-center gap-2 font-mono text-xs tracking-widest text-white/60 hover:text-[#FFDE00]">
+        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="md:justify-self-end inline-flex items-center gap-2 font-mono text-xs tracking-widest text-white/60 hover:text-[#FFDE00]">
           REWIND TO 00:00 <ArrowUp className="w-4 h-4" />
         </button>
       </div>

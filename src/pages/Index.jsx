@@ -11,56 +11,22 @@ import Experience from '../components/home/Experience';
 import ContactSection from '../components/home/ContactSection';
 import VideoModal from '../components/ui/VideoModal';
 import { siteConfig } from '../js/data/site';
+import { applyPageSeo } from '../lib/seo';
+import { buildHomeSchema } from '../lib/schema';
 
 export default function Index() {
   const [activeVideo, setActiveVideo] = useState(null);
 
   useEffect(() => {
-    document.title = siteConfig.seo.defaultTitle;
-    
-    let desc = document.querySelector('meta[name="description"]');
-    if (desc) {
-      desc.setAttribute('content', siteConfig.seo.defaultDescription);
-    }
-
-    const structuredData = {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": siteConfig.name,
-      "jobTitle": siteConfig.role,
-      "description": siteConfig.summary,
-      "url": siteConfig.seo.siteUrl,
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Wayanad",
-        "addressRegion": "Kerala",
-        "addressCountry": "IN"
-      },
-      "email": siteConfig.email,
-      "telephone": siteConfig.phone,
-      "sameAs": [
-        siteConfig.links.linkedin
-      ],
-      "knowsAbout": [
-        "Digital Marketing",
-        "AI Image Creation",
-        "AI Video Creation",
-        "Social Media Marketing",
-        "Search Engine Optimization (SEO)",
-        "Meta Ads",
-        "Google Ads",
-        "WordPress Content Architecture"
-      ]
-    };
-
-    let script = document.getElementById('json-ld-person');
-    if (!script) {
-      script = document.createElement('script');
-      script.id = 'json-ld-person';
-      script.type = 'application/ld+json';
-      document.head.appendChild(script);
-    }
-    script.text = JSON.stringify(structuredData);
+    applyPageSeo({
+      title: siteConfig.seo.defaultTitle,
+      description: siteConfig.seo.defaultDescription,
+      path: '/',
+      keywords:
+        'Faijas P, Digital Marketer, AI Content Creator, AI Video Production, AI Influencer Reels, Social Media Marketing, SEO, Meta Ads, Google Ads, Wayanad, Kerala',
+      ogType: 'profile',
+      schema: buildHomeSchema(),
+    });
   }, []);
 
   return (

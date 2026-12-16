@@ -62,7 +62,7 @@ function buildItems(pool, seg) {
 
   const totalSlots = coords.length;
   if (pool.length === 0) {
-    return coords.map(c => ({ ...c, src: '', alt: '' }));
+    return coords.map(c => ({ ...c, src: '', fullSrc: '', alt: '' }));
   }
   if (pool.length > totalSlots) {
     console.warn(
@@ -72,9 +72,11 @@ function buildItems(pool, seg) {
 
   const normalizedImages = pool.map(image => {
     if (typeof image === 'string') {
-      return { src: image, alt: '' };
+      return { src: image, fullSrc: image, alt: '' };
     }
-    return { src: image.src || '', alt: image.alt || '' };
+    const thumb = image.src || image.fullSrc || '';
+    const full = image.fullSrc || image.src || '';
+    return { src: thumb, fullSrc: full, alt: image.alt || '' };
   });
 
   const usedImages = Array.from({ length: totalSlots }, (_, i) => normalizedImages[i % normalizedImages.length]);
@@ -95,6 +97,7 @@ function buildItems(pool, seg) {
   return coords.map((c, i) => ({
     ...c,
     src: usedImages[i].src,
+    fullSrc: usedImages[i].fullSrc,
     alt: usedImages[i].alt
   }));
 }
@@ -214,25 +217,36 @@ export default function DomeGallery({
       if (enlargedOverlay && frameRef.current && mainRef.current) {
         const frameR = frameRef.current.getBoundingClientRect();
         const mainR = mainRef.current.getBoundingClientRect();
+        const targetW = enlargedOverlay.dataset.targetWidth;
+        const targetH = enlargedOverlay.dataset.targetHeight;
 
-        const hasCustomSize = openedImageWidth && openedImageHeight;
-        if (hasCustomSize) {
-          const tempDiv = document.createElement('div');
-          tempDiv.style.cssText = `position: absolute; width: ${openedImageWidth}; height: ${openedImageHeight}; visibility: hidden;`;
-          document.body.appendChild(tempDiv);
-          const tempRect = tempDiv.getBoundingClientRect();
-          document.body.removeChild(tempDiv);
-
-          const centeredLeft = frameR.left - mainR.left + (frameR.width - tempRect.width) / 2;
-          const centeredTop = frameR.top - mainR.top + (frameR.height - tempRect.height) / 2;
-
+        if (targetW && targetH) {
+          const wNum = parseFloat(targetW);
+          const hNum = parseFloat(targetH);
+          const centeredLeft = frameR.left - mainR.left + (frameR.width - wNum) / 2;
+          const centeredTop = frameR.top - mainR.top + (frameR.height - hNum) / 2;
           enlargedOverlay.style.left = `${centeredLeft}px`;
           enlargedOverlay.style.top = `${centeredTop}px`;
         } else {
-          enlargedOverlay.style.left = `${frameR.left - mainR.left}px`;
-          enlargedOverlay.style.top = `${frameR.top - mainR.top}px`;
-          enlargedOverlay.style.width = `${frameR.width}px`;
-          enlargedOverlay.style.height = `${frameR.height}px`;
+          const hasCustomSize = openedImageWidth && openedImageHeight;
+          if (hasCustomSize) {
+            const tempDiv = document.createElement('div');
+            tempDiv.style.cssText = `position: absolute; width: ${openedImageWidth}; height: ${openedImageHeight}; visibility: hidden;`;
+            document.body.appendChild(tempDiv);
+            const tempRect = tempDiv.getBoundingClientRect();
+            document.body.removeChild(tempDiv);
+
+            const centeredLeft = frameR.left - mainR.left + (frameR.width - tempRect.width) / 2;
+            const centeredTop = frameR.top - mainR.top + (frameR.height - tempRect.height) / 2;
+
+            enlargedOverlay.style.left = `${centeredLeft}px`;
+            enlargedOverlay.style.top = `${centeredTop}px`;
+          } else {
+            enlargedOverlay.style.left = `${frameR.left - mainR.left}px`;
+            enlargedOverlay.style.top = `${frameR.top - mainR.top}px`;
+            enlargedOverlay.style.width = `${frameR.width}px`;
+            enlargedOverlay.style.height = `${frameR.height}px`;
+          }
         }
       }
     });
@@ -388,10 +402,12 @@ export default function DomeGallery({
       const animatingOverlay = document.createElement('div');
       animatingOverlay.className = 'enlarge-closing';
       animatingOverlay.style.cssText = `position:absolute;left:${overlayRelativeToRoot.left}px;top:${overlayRelativeToRoot.top}px;width:${overlayRelativeToRoot.width}px;height:${overlayRelativeToRoot.height}px;z-index:9999;border-radius: var(--enlarge-radius, 32px);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:all ${enlargeTransitionMs}ms ease-out;pointer-events:none;margin:0;transform:none;`;
-      const originalImg = overlay.querySelector('img');
+      const fullEl = overlay.querySelector('img[data-full-res="true"]');
+      const originalImg =
+        fullEl && fullEl.complete && fullEl.naturalWidth > 0 ? fullEl : overlay.querySelector('img');
       if (originalImg) {
         const img = originalImg.cloneNode();
-        img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+        img.style.cssText = 'width:100%;height:100%;object-fit:cover;opacity:1;';
         animatingOverlay.appendChild(img);
       }
       overlay.remove();
@@ -503,10 +519,35 @@ export default function DomeGallery({
       overlay.style.willChange = 'transform, opacity';
       overlay.style.transformOrigin = 'top left';
       overlay.style.transition = `transform ${enlargeTransitionMs}ms ease, opacity ${enlargeTransitionMs}ms ease`;
-      const rawSrc = parent.dataset.src || el.querySelector('img')?.src || '';
-      const img = document.createElement('img');
-      img.src = rawSrc;
-      overlay.appendChild(img);
+      const tileImg = el.querySelector('img');
+      const thumbSrc = parent.dataset.src || tileImg?.src || '';
+      const fullSrc = parent.dataset.fullSrc || thumbSrc;
+
+      // Render cached thumbnail immediately for instant zoom, then upgrade to full resolution
+      const thumbImg = document.createElement('img');
+      thumbImg.src = thumbSrc;
+      thumbImg.alt = tileImg?.alt || '';
+      overlay.appendChild(thumbImg);
+
+      if (fullSrc && fullSrc !== thumbSrc) {
+        const fullImg = document.createElement('img');
+        fullImg.dataset.fullRes = 'true';
+        fullImg.alt = tileImg?.alt || '';
+        fullImg.style.cssText =
+          'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 260ms ease;';
+        fullImg.addEventListener('load', () => {
+          fullImg.style.opacity = '1';
+        });
+        fullImg.addEventListener('error', () => {
+          fullImg.remove();
+        });
+        fullImg.src = fullSrc;
+        if (fullImg.complete && fullImg.naturalWidth > 0) {
+          fullImg.style.opacity = '1';
+        }
+        overlay.appendChild(fullImg);
+      }
+
       viewerRef.current.appendChild(overlay);
       const tx0 = tileR.left - frameR.left;
       const ty0 = tileR.top - frameR.top;
@@ -525,17 +566,34 @@ export default function DomeGallery({
         rootRef.current?.setAttribute('data-enlarging', 'true');
       }, 16);
 
-      const wantsResize = openedImageWidth || openedImageHeight;
+      // Fit enlarged frame to the image's natural aspect ratio so full-res view never crops
+      let computedWidth = openedImageWidth || `${frameR.width}px`;
+      let computedHeight = openedImageHeight || `${frameR.height}px`;
+      if (tileImg?.naturalWidth > 0 && tileImg?.naturalHeight > 0) {
+        const maxW = Math.min(mainR.width * 0.86, 860);
+        const maxH = Math.min(mainR.height * 0.84, 680);
+        const ratio = tileImg.naturalWidth / tileImg.naturalHeight;
+        let fitW = maxW;
+        let fitH = fitW / ratio;
+        if (fitH > maxH) {
+          fitH = maxH;
+          fitW = fitH * ratio;
+        }
+        computedWidth = `${Math.round(fitW)}px`;
+        computedHeight = `${Math.round(fitH)}px`;
+        overlay.dataset.targetWidth = computedWidth;
+        overlay.dataset.targetHeight = computedHeight;
+      }
+
+      const wantsResize = Boolean(overlay.dataset.targetWidth || openedImageWidth || openedImageHeight);
       if (wantsResize) {
         const onFirstEnd = ev => {
           if (ev.propertyName !== 'transform') return;
           overlay.removeEventListener('transitionend', onFirstEnd);
           const prevTransition = overlay.style.transition;
           overlay.style.transition = 'none';
-          const tempWidth = openedImageWidth || `${frameR.width}px`;
-          const tempHeight = openedImageHeight || `${frameR.height}px`;
-          overlay.style.width = tempWidth;
-          overlay.style.height = tempHeight;
+          overlay.style.width = computedWidth;
+          overlay.style.height = computedHeight;
           const newRect = overlay.getBoundingClientRect();
           overlay.style.width = frameR.width + 'px';
           overlay.style.height = frameR.height + 'px';
@@ -546,8 +604,8 @@ export default function DomeGallery({
           requestAnimationFrame(() => {
             overlay.style.left = `${centeredLeft}px`;
             overlay.style.top = `${centeredTop}px`;
-            overlay.style.width = tempWidth;
-            overlay.style.height = tempHeight;
+            overlay.style.width = computedWidth;
+            overlay.style.height = computedHeight;
           });
           const cleanupSecond = () => {
             overlay.removeEventListener('transitionend', cleanupSecond);
@@ -603,7 +661,7 @@ export default function DomeGallery({
         ['--image-filter']: grayscale ? 'grayscale(1)' : 'none'
       }}
     >
-      <main ref={mainRef} className="sphere-main">
+      <div ref={mainRef} className="sphere-main">
         <div className="stage">
           <div ref={sphereRef} className="sphere">
             {items.map((it, i) => (
@@ -611,6 +669,7 @@ export default function DomeGallery({
                 key={`${it.x},${it.y},${i}`}
                 className="item"
                 data-src={it.src}
+                data-full-src={it.fullSrc}
                 data-offset-x={it.x}
                 data-offset-y={it.y}
                 data-size-x={it.sizeX}
@@ -629,8 +688,14 @@ export default function DomeGallery({
                   aria-label={it.alt || 'Open image'}
                   onClick={onTileClick}
                   onPointerUp={onTilePointerUp}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      if (!openingRef.current) openItemFromElement(e.currentTarget);
+                    }
+                  }}
                 >
-                  <img src={it.src} draggable={false} alt={it.alt} />
+                  <img src={it.src} draggable={false} decoding="async" alt={it.alt} />
                 </div>
               </div>
             ))}
@@ -646,7 +711,7 @@ export default function DomeGallery({
           <div ref={scrimRef} className="scrim" />
           <div ref={frameRef} className="frame" />
         </div>
-      </main>
+      </div>
     </div>
   );
 }

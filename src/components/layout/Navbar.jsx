@@ -104,7 +104,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links with Editorial Numbers */}
-          <nav className="hidden md:flex items-center gap-8 text-[11px] font-mono font-bold tracking-widest uppercase">
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-8 text-[11px] font-mono font-bold tracking-widest uppercase">
             {navLinks.map((link, idx) => {
               if (link.type === "route") {
                 const isCurrent = location.pathname === link.path;
@@ -127,7 +127,7 @@ export default function Navbar() {
               return (
                 <a
                   key={idx}
-                  href={`#${link.target}`}
+                  href={`/#${link.target}`}
                   onClick={navigateToSection(link.target)}
                   className="flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors py-1 group"
                 >
@@ -205,7 +205,7 @@ export default function Navbar() {
               return (
                 <a
                   key={idx}
-                  href={`#${link.target}`}
+                  href={`/#${link.target}`}
                   onClick={navigateToSection(link.target)}
                   className="mobile-nav-link flex items-baseline justify-between text-2xl font-display font-black text-white hover:text-[#FFDE00] transition-colors uppercase border-b border-zinc-900 pb-3"
                 >

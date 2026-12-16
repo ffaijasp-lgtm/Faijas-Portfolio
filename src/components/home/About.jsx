@@ -35,9 +35,9 @@ export default function About() {
 
         <div className="lg:col-span-7">
           <p data-reveal className="font-mono text-[11px] tracking-[0.3em] text-[#FFDE00] mb-6">SCENE 08 — BEHIND THE CAMERA</p>
-          <p className="about-statement font-display font-bold text-2xl sm:text-4xl lg:text-5xl leading-[1.15] tracking-tight">
+          <h2 className="about-statement font-display font-bold text-2xl sm:text-4xl lg:text-5xl leading-[1.15] tracking-tight">
             {statement.split(' ').map((w, i) => <span key={i} className="about-word">{w} </span>)}
-          </p>
+          </h2>
           <p data-reveal className="mt-8 text-white/60 leading-relaxed max-w-2xl">{siteConfig.summary}</p>
 
           <dl data-reveal className="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-px bg-white/10 border border-white/10">
