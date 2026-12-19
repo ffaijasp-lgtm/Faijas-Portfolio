@@ -25,7 +25,8 @@ export const siteConfig = {
     title: "AI Video Concepts & Promotional Reel",
     description: "Short-form promotional video showcase created using generative AI visual workflows and motion editing.",
     category: "AI Video Direction",
-    aspectRatio: "9:16",
+    youtubeId: "CZFqz88xajo",
+    aspectRatio: "16:9",
   },
 
   skills: [

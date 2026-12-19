@@ -1,4 +1,3 @@
-import introVideo from '../../assets/video/faijas_intro_9x16.mp4';
 import React, { useRef } from 'react';
 import { Play, ArrowDownRight } from 'lucide-react';
 import { siteConfig } from '../../js/data/site';
@@ -19,12 +18,19 @@ export default function Hero({ onOpenVideo }) {
   });
 
   const chars = (word) => [...word].map((c, i) => <span key={i} className="hero-char inline-block">{c}</span>);
-  const reel = { ...siteConfig.heroVideo, src: introVideo };
+  const reel = siteConfig.heroVideo;
 
   return (
     <section ref={root} id="top" className="relative h-[100svh] min-h-[560px] overflow-hidden bg-black text-white">
-      <div className="hero-media absolute inset-0 will-change-transform">
-        <video src={reel.src} autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover opacity-60" aria-hidden="true" />
+      <div className="hero-media pointer-events-none absolute inset-0 overflow-hidden opacity-60 will-change-transform" aria-hidden="true">
+        <img src={`https://i.ytimg.com/vi/${reel.youtubeId}/hqdefault.jpg`} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <iframe
+          title="Background showreel"
+          tabIndex={-1}
+          src={`https://www.youtube-nocookie.com/embed/${reel.youtubeId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${reel.youtubeId}&playsinline=1&disablekb=1&rel=0`}
+          allow="autoplay; encrypted-media"
+          className="absolute left-1/2 top-1/2 h-full w-full min-h-[56.25vw] min-w-[max(177.78svh,996px)] -translate-x-1/2 -translate-y-1/2 border-0"
+        />
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-[#070707] via-black/30 to-black/60" />
 
