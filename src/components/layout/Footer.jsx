@@ -15,7 +15,7 @@ export default function Footer() {
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs tracking-widest text-white/60" aria-label="Footer">
           <Link to="/#work" className="hover:text-[#FFDE00]">WORK</Link>
-          <Link to="/#social" className="hover:text-[#FFDE00]">SOCIAL</Link>
+          <Link to="/#gallery" className="hover:text-[#FFDE00]">GALLERY</Link>
           <Link to="/#about" className="hover:text-[#FFDE00]">ABOUT</Link>
           <Link to="/projects" className="hover:text-[#FFDE00]">ALL PROJECTS</Link>
           <a href={siteConfig.links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[#FFDE00]">LINKEDIN</a>

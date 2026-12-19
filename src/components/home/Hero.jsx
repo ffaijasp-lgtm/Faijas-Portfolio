@@ -1,3 +1,4 @@
+import introVideo from '../../assets/video/faijas_intro_9x16.mp4';
 import React, { useRef } from 'react';
 import { Play, ArrowDownRight } from 'lucide-react';
 import { siteConfig } from '../../js/data/site';
@@ -18,12 +19,12 @@ export default function Hero({ onOpenVideo }) {
   });
 
   const chars = (word) => [...word].map((c, i) => <span key={i} className="hero-char inline-block">{c}</span>);
-  const reel = { ...siteConfig.heroVideo };
+  const reel = { ...siteConfig.heroVideo, src: introVideo };
 
   return (
     <section ref={root} id="top" className="relative h-[100svh] min-h-[560px] overflow-hidden bg-black text-white">
       <div className="hero-media absolute inset-0 will-change-transform">
-        <video src={siteConfig.heroVideo.src} autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover opacity-60" aria-hidden="true" />
+        <video src={reel.src} autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover opacity-60" aria-hidden="true" />
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-[#070707] via-black/30 to-black/60" />
 

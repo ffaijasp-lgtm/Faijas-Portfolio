@@ -135,7 +135,7 @@ function buildLlmsTxt() {
 - **Search Engine Optimization (SEO):** On-page SEO, structured heading architecture, WordPress content structuring, and Schema.org metadata.
 
 ## Primary Pages & AI Resources
-- [Home & Portfolio Overview](${SITE_URL}/): Showreel, 35mm filmstrip highlights, featured dailies, interactive AI gallery, social growth showcase, skills pipeline, experience, and contact.
+- [Home & Portfolio Overview](${SITE_URL}/): Showreel, 35mm filmstrip highlights, featured dailies, interactive AI gallery, skills pipeline, experience, and contact.
 - [Projects & Campaigns Archive (${projects.length} Clips)](${SITE_URL}/projects): Filterable portfolio across ${categoryList}.
 - [Full Portfolio Dossier (llms-full.txt)](${SITE_URL}/llms-full.txt): Complete structured record of skills, career history, education, and all ${projects.length} projects with YouTube links.
 - [Resume PDF](${SITE_URL}/Resume.pdf): Printable curriculum vitae for ${siteConfig.name}.

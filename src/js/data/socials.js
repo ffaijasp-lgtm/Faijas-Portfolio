@@ -27,7 +27,7 @@ export const socials = [
     youtubeMobileId: "Is0vfYdd-0k",
     stats: { views: 128400, likes: 9200, comments: 412, shares: 1350 },
     growth: { before: 2100, after: 4800, period: "30 days" },
-    featured: true,
+    featured: false,
   },
   {
     id: "soc-02",
@@ -39,7 +39,7 @@ export const socials = [
     video: null,
     stats: { views: 56300, likes: 3100, comments: 188, shares: 640 },
     growth: { before: 5400, after: 7200, period: "3 weeks" },
-    featured: true,
+    featured: false,
   },
   {
     id: "soc-03",
@@ -51,7 +51,7 @@ export const socials = [
     video: null,
     stats: { views: 34800, likes: 2700, comments: 96, shares: 310 },
     growth: { before: 800, after: 2300, period: "2 weeks" },
-    featured: true,
+    featured: false,
   },
 ];
 

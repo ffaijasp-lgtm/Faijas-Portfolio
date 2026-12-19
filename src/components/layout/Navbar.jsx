@@ -68,7 +68,7 @@ export default function Navbar() {
   const navLinks = [
     { name: "Reel", num: "01", type: "anchor", target: "reel" },
     { name: "Work", num: "02", type: "anchor", target: "work" },
-    { name: "Social", num: "03", type: "anchor", target: "social" },
+    { name: "Gallery", num: "03", type: "anchor", target: "gallery" },
     { name: "Pipeline", num: "04", type: "anchor", target: "expertise" },
     { name: "About", num: "05", type: "anchor", target: "about" },
     { name: "All Projects", num: "06", type: "route", path: "/projects" },

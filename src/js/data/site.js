@@ -25,10 +25,7 @@ export const siteConfig = {
     title: "AI Video Concepts & Promotional Reel",
     description: "Short-form promotional video showcase created using generative AI visual workflows and motion editing.",
     category: "AI Video Direction",
-    // Can be an imported local video from assets/video/, an external MP4 URL, or a Cloudinary URL
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-    // Optional YouTube ID if you prefer streaming via YouTube when expanded:
-    youtubeId: "LXb3EKWsInQ"
+    aspectRatio: "9:16",
   },
 
   skills: [

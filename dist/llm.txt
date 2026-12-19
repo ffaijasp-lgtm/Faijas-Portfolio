@@ -8,7 +8,7 @@
 - **Search Engine Optimization (SEO):** On-page SEO, structured heading architecture, WordPress content structuring, and Schema.org metadata.
 
 ## Primary Pages & AI Resources
-- [Home & Portfolio Overview](https://faijas.vercel.app/): Showreel, 35mm filmstrip highlights, featured dailies, interactive AI gallery, social growth showcase, skills pipeline, experience, and contact.
+- [Home & Portfolio Overview](https://faijas.vercel.app/): Showreel, 35mm filmstrip highlights, featured dailies, interactive AI gallery, skills pipeline, experience, and contact.
 - [Projects & Campaigns Archive (66 Clips)](https://faijas.vercel.app/projects): Filterable portfolio across Cinematic, Fashion & Jewellery, Commercial, Brand Films, Food & Retail, AI Influencers.
 - [Full Portfolio Dossier (llms-full.txt)](https://faijas.vercel.app/llms-full.txt): Complete structured record of skills, career history, education, and all 66 projects with YouTube links.
 - [Resume PDF](https://faijas.vercel.app/Resume.pdf): Printable curriculum vitae for Faijas P.

@@ -3,6 +3,7 @@ import Hero from '../components/home/Hero';
 import MarqueeTicker from '../components/ui/MarqueeTicker';
 import SelectedWorks from '../components/home/SelectedWorks';
 import FilmstripCarousel from '../components/home/FilmstripCarousel';
+import { featuredSocials } from '../js/data/socials';
 import SocialShowcase from '../components/home/SocialShowcase';
 import AIGallery from '../components/home/AIGallery';
 import Expertise from '../components/home/Expertise';
@@ -36,7 +37,7 @@ export default function Index() {
       <FilmstripCarousel onOpenVideo={setActiveVideo} />
       <SelectedWorks onOpenVideo={setActiveVideo} />
       <AIGallery />
-      <SocialShowcase />
+      {featuredSocials.length > 0 && <SocialShowcase />}
       <Expertise />
       <MarqueeTicker
         speed={35}
